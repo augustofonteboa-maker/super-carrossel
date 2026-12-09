@@ -10,6 +10,19 @@ Skill do Claude Code que faz carrossel de Instagram (1080×1350) e post de Linke
 
 O passo a passo completo está em [SKILL.md](SKILL.md).
 
+## Veja o que ela faz
+
+[![Motion do super-carrossel: clique para assistir](demo/capa.jpg)](demo/super-carrossel-motion.mp4)
+
+▶ [Assista ao motion de 50 s](demo/super-carrossel-motion.mp4). Ele mostra:
+- os carrosséis-modelo feitos pela skill;
+- a capa separada em camadas;
+- a grade e as duas bancas de conferência;
+- os formatos com foto, misto e só texto;
+- as jogadas tipográficas e a linha editorial.
+
+Trilha: "Earth", de HoliznaCC0 (domínio público, CC0).
+
 ## O que tem aqui
 
 | Pasta | O quê |

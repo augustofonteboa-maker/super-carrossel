@@ -27,6 +27,7 @@ Esta skill é atrelada ao **Agency Machine** (versão 10 ou mais nova): sem o co
 1. `python3 $S/motor/super.py instalar`: acha o cofre da pessoa neste computador (variável `AGENCY_MACHINE`, pasta aberta no Claude Code, lugares de costume e uma varredura curta da pasta pessoal), confere o motor, os looks, as fontes do cofre, o `design-machine`, o Chrome e o recorte do macOS, e grava o caminho em `$S/.cofre`. Não escreve nada no cofre.
 2. `RESULTADO: PRONTO` → siga. `✗ Não achei o Agency Machine` → diga em português simples que a skill faz parte do Agency Machine e que primeiro é preciso instalá-lo (skill `instalar-agencia` do cofre). Cofre numa pasta fora do comum: `instalar --cofre "<pasta>"`. Versão antiga: "atualiza a agência".
 3. `⚠` não impede: diga em uma linha o que fica de fora (ex.: sem Neue Haas e PolySans, que são pagas, os looks revista usam as fontes do cofre).
+4. Na primeira vez (ou quando perguntarem "o que essa skill faz?"), mostre o motion de 50 s com os carrosséis-modelo: `open $S/demo/super-carrossel-motion.mp4`.
 
 Os comandos do motor (`checar`, `desenhar`, `banca.py`…) também acham o cofre sozinhos; o `instalar` só deixa tudo conferido e explicado.
 
