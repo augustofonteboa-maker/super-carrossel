@@ -12,9 +12,9 @@ O passo a passo completo está em [SKILL.md](SKILL.md).
 
 ## Veja o que ela faz
 
-[![Motion do super-carrossel: clique para assistir](demo/capa.jpg)](demo/super-carrossel-motion.mp4)
+https://github.com/user-attachments/assets/914ebcf1-2fb9-4e89-b6bd-14bdd028c924
 
-▶ [Assista ao motion de 50 s](demo/super-carrossel-motion.mp4). Ele mostra:
+O motion tem 50 s (o arquivo também está em [demo/super-carrossel-motion.mp4](demo/super-carrossel-motion.mp4)). Ele mostra:
 - os carrosséis-modelo feitos pela skill;
 - a capa separada em camadas;
 - a grade e as duas bancas de conferência;
