@@ -1,0 +1,32 @@
+{
+ "titulo_do_post": "amostra tarja-pop",
+ "etiquetas": [
+  "Estratégia",
+  "Autoridade",
+  "Criatividade"
+ ],
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "As desculpas clássicas para não postar",
+   "destaque": "desculpas",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Quem nunca?",
+   "destaque": "nunca",
+   "itens": [
+    "\"Amanhã eu posto.\"",
+    "\"Preciso de um design melhor.\"",
+    "\"Só quando eu tiver tempo.\""
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Qual é a sua?",
+   "destaque": "sua",
+   "chamada": "Comenta aqui"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "titulo_do_post": "amostra manchete-bloco",
+ "etiquetas": [
+  "Estratégia",
+  "Autoridade",
+  "Criatividade"
+ ],
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "Nunca faria esse tipo de anúncio",
+   "destaque": "nunca faria",
+   "rotulo": "Se eu fosse você,",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Anúncio que só copia o concorrente.",
+   "destaque": "copia",
+   "apoio": "Se parece com todo mundo, ninguém lembra de você."
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Quer anúncios que vendem?",
+   "destaque": "vendem",
+   "chamada": "Clique no link da bio"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+/* super-carrossel · look K10 palavra-gigante · código original */
+.look-palavra-gigante{--m:80px}
+.look-palavra-gigante .slide{background:var(--bg);color:var(--ink);font-family:"Inter",sans-serif}
+.k10-preto{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse 80% 60% at 50% 45%,var(--panel) 0%,var(--bg) 75%)}
+.k10-papel{position:absolute;inset:0;z-index:-3;background-color:var(--paper);
+  background-image:radial-gradient(ellipse 70% 60% at 50% 45%,transparent 40%,color-mix(in srgb,var(--paper-ink) 10%,transparent) 100%)}
+.k10-claro .k10-papel::after{content:"";position:absolute;inset:0;opacity:.9;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.02 .6' numOctaves='3' seed='9'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .4  0 0 0 0 .4  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>")}
+.k10-foto{z-index:-2}
+.k10-foto-pb{filter:grayscale(1) contrast(1.15);left:36%;width:64%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.k10-sombra{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 85%,transparent) 32%,transparent 60%)}
+.k10-sombra-lado{background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 60%,transparent) 0%,transparent 30%)}
+.k10-recorte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* cabeçalho: três etiquetas espaçadas */
+.k10-cab{position:absolute;left:var(--m);right:var(--m);top:52px;display:flex;justify-content:space-between;z-index:6}
+.k10-etq{display:inline-flex;align-items:center;gap:10px;font:500 21px "Inter";color:var(--ink2);opacity:.8}
+.k10-escuro .k10-etq{background:color-mix(in srgb,var(--ink) 8%,transparent);padding:8px 18px;border-radius:99px}
+.k10-pt{width:12px;height:12px;border-radius:50%;background:var(--destaque);display:inline-block}
+.k10-pt1{border-radius:3px}.k10-pt2{transform:rotate(45deg);border-radius:2px}
+.k10-etq:empty{display:none}
+.k10-rod{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:400 17px "Inter";color:var(--dim);opacity:.7;z-index:6}
+
+/* capa: palavra serifada enorme */
+.k10-gigante{position:absolute;left:0;right:0;top:120px;text-align:center;font:400 300px/0.86 "Playfair Display",serif;
+  letter-spacing:-.02em;text-transform:uppercase;color:var(--paper);z-index:0;white-space:nowrap;
+  font-variation-settings:"wght" 500}
+.k10-z-capa{left:var(--m);right:var(--m);top:860px;height:380px;justify-content:flex-end;align-items:center;text-align:center;z-index:4}
+.k10-t-capa{font:400 64px/1.08 "Inter";letter-spacing:-.025em;color:var(--ink)}
+.k10-t-capa .dq{font-style:italic;font-weight:700}
+.k10-toggle{width:74px;height:34px;border-radius:99px;background:color-mix(in srgb,var(--ink) 75%,transparent);margin-top:34px;position:relative}
+.k10-toggle i{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--bg)}
+
+/* miolo: frase pequena + bloco condensado gigante */
+.k10-z-meio{left:var(--m);right:var(--m);top:170px;height:1060px;justify-content:center;align-items:center;text-align:center;z-index:4}
+.k10-esq{align-items:flex-start;text-align:left;right:46%}
+.k10-pre{font:400 58px/1.16 "Inter";letter-spacing:-.02em;color:inherit}
+.k10-pos{font:400 46px/1.2 "Inter";letter-spacing:-.02em;margin-top:18px;opacity:.85}
+.k10-bloco{font-family:"Bricolage Grotesque";font-weight:300;font-variation-settings:"wdth" 75,"opsz" 96;font-size:190px;line-height:.98;
+  letter-spacing:-.035em;margin-top:14px;color:inherit}
+.k10-caixa{font:400 40px/1.38 "Inter";margin-top:22px;opacity:.8}
+.k10-caixa .forte{font-weight:700;font-style:italic;opacity:1}
+.k10-apoio{font:400 34px/1.4 "Inter";margin-top:26px;opacity:.78}
+.k10-apoio .forte{font-weight:700;font-style:italic;opacity:1}
+.k10-titulo{font:400 76px/1.08 "Inter";letter-spacing:-.03em}
+.k10-titulo .dq{font-weight:700}
+.k10-arraste{display:flex;align-items:center;gap:14px;margin-top:46px;font:400 24px "Inter";letter-spacing:.18em;opacity:.6}
+.k10-esq .k10-arraste{align-self:flex-start}
+.sc-seta{width:70px;height:14px}
+.k10-escuro{color:var(--ink)}
+.k10-claro{color:var(--paper-ink)}
+.k10-claro .k10-etq{color:var(--paper-ink)}
+.k10-claro .k10-rod{color:var(--paper-ink)}
+
+/* número */
+.k10-numero{font:400 380px/1 "Playfair Display";letter-spacing:-.04em;margin-bottom:40px;white-space:nowrap}
+
+/* lista: itens à esquerda com marcador, frase à direita */
+.k10-z-lista{left:var(--m);right:var(--m);top:200px;height:1000px;flex-direction:row;align-items:center;gap:56px;z-index:4}
+.k10-lista-col{flex:0 0 40%;display:flex;flex-direction:column;gap:30px}
+.k10-li{display:flex;gap:16px;align-items:baseline;border-left:3px solid var(--destaque);padding-left:22px}
+.k10-li .item-txt{font:500 46px/1.25 "Inter"}
+.k10-lista-tit{flex:1}
+.k10-t-lista{font-size:74px}
+
+/* frase: post de rede (ícones genéricos) */
+.k10-z-post{left:110px;right:110px;top:250px;height:900px;justify-content:center;z-index:4}
+.k10-post-topo{display:flex;align-items:center;gap:18px;margin-bottom:30px}
+.k10-post-topo b{display:block;font:700 28px "Inter"}
+.k10-post-topo span{font:400 22px "Inter";opacity:.6}
+.k10-av{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.k10-post-txt{font:400 58px/1.3 "Inter";letter-spacing:-.015em}
+.k10-post-txt .dq{font-weight:700}
+.k10-post-nota{font:400 30px/1.4 "Inter";opacity:.7;margin-top:24px}
+.k10-post-icos{display:flex;gap:22px;margin-top:40px;opacity:.75}
+.sc-ico{width:40px;height:40px}
+
+/* cta */
+.k10-t-cta{font-size:96px}
+.k10-chamada{display:inline-block;margin-top:46px;border:2px solid currentColor;border-radius:99px;padding:18px 44px;font:600 40px "Inter"}

@@ -1,0 +1,9 @@
+/* K17 estudio-cor: cena de estúdio num fundo de cor só (papel violeta), flash duro; texto grande no vazio da foto.
+   Tamanhos vêm da grade (motor/revista.css): o look só troca família, peso e cor. */
+.look-estudio-cor .slide{background:#3B2470}
+.rv-estudio-cor{--bg:#2E1B5C;--tinta:#FBF8FF;--tinta2:rgba(251,248,255,.9);--acento:var(--numero);--num:var(--numero)}
+.rv-estudio-cor .rv-veu{opacity:.55}
+.rv-estudio-cor .rv-g{font:900 200px var(--disp);text-transform:uppercase;line-height:.8;letter-spacing:-.05em;color:var(--numero)}
+.rv-estudio-cor .rv-acao span{background:var(--numero);color:#1A0F33}
+.rv-estudio-cor .rv-op-nao{color:#D3CDEB}
+.rv-estudio-cor .rv-op-nao span{opacity:1}

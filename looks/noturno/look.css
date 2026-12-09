@@ -1,0 +1,8 @@
+/* K15 noturno: cena escura de cinema, grotesca preta + itálico serifado no destaque, número fino dourado.
+   Tamanhos vêm da grade (motor/revista.css): o look só troca família, peso e cor. */
+.look-noturno .slide{background:var(--bg)}
+.rv-noturno .rv-tit em{font-size:1.12em}
+.rv-noturno .rv-num{font:100 var(--t-tit)/var(--lh-tit) var(--disp);font-style:normal;letter-spacing:-.06em;color:var(--numero)}
+.rv-noturno .rv-g{text-shadow:0 0 80px color-mix(in srgb,var(--destaque) 45%,transparent)}
+.rv-noturno .rv-g-ult{color:var(--ink)}
+.rv-noturno.rv-claro .rv-g-ult{color:var(--destaque-claro);text-shadow:none}

@@ -1,0 +1,33 @@
+{
+ "titulo_do_post": "amostra colagem-pop",
+ "etiquetas": [
+  "Estratégia",
+  "Autoridade",
+  "Criatividade"
+ ],
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "Uma geração cresceu com ele",
+   "destaque": "cresceu",
+   "rotulo": "e ninguém percebeu",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Não é só uma história",
+   "destaque": "história",
+   "apoio": "É o universo que **moldou uma geração**."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Como fazer um carrossel assim",
+   "destaque": "assim",
+   "itens": [
+    "Pega um conceito do seu nicho",
+    "Liga a um filme ou série",
+    "Fecha com um pedido só"
+   ]
+  }
+ ]
+}

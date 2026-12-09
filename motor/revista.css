@@ -1,0 +1,273 @@
+/* super-carrossel · motor "revista" (K15 noturno · K16 galeria · K17 estudio-cor) · código original
+   5ª versão (08/12): DIAGRAMAÇÃO EM GRADE. Regras e fontes em referencias/diagramacao.md.
+   Grade fixa: margens 90 (laterais) · 180 (topo, a moldura mora dentro) · 108 (base) · 6 colunas 135 + 18 · 6 linhas 162 + 18.
+   Três tamanhos de letra no sistema (título · apoio · moldura); o look pode trocar o valor, nunca por slide. */
+
+/* ===== 1. tokens ===== */
+.rv{--m:90px;--mt:180px;--mb:108px;--base:1242px;
+  --t-capa:156px;--lh-capa:144px;    /* capa: 1,3× o título */
+  --t-tit:120px;--lh-tit:108px;      /* título e número da lista (o número é a mesma voz, outra cor) */
+  --t-apoio:40px;--lh-apoio:54px;    /* apoio: 1/3 do título, ≥ 14 px no feed */
+  --t-meta:24px;                     /* moldura @ · 01/08 e "Arrasta" */
+  --gap-num:36px;--gap-apoio:45px;
+  --tinta:var(--ink);--tinta2:color-mix(in srgb,var(--ink) 88%,transparent);--acento:var(--destaque);--num:var(--numero);
+  --disp:"Haas","Bricolage Grotesque",sans-serif;
+  color:var(--tinta);font-family:"Haas","Figtree",sans-serif;overflow:hidden}
+.rv-claro{--tinta:var(--paper-ink);--tinta2:color-mix(in srgb,var(--paper-ink) 84%,transparent);--acento:var(--destaque-claro);--num:var(--destaque-claro)}
+
+/* ===== 2. foto, pessoa, véu, palavra gigante ===== */
+.rv-fundo{position:absolute;inset:0;z-index:0;transform-origin:50% 100%;transform:translate(var(--px),var(--py)) scale(var(--pesc))}
+.rv-foto{filter:contrast(1.03)}
+.rv-pessoa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;pointer-events:none;
+  transform-origin:50% 100%;transform:translate(var(--px),var(--py)) scale(var(--pesc))}
+.rv-encolhe{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 24%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+
+/* véu só do lado do texto, para ler sem caixa */
+.rv-veu{position:absolute;inset:0;z-index:1;pointer-events:none}
+.rv-veu-alto{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 84%,transparent) 0%,color-mix(in srgb,var(--bg) 42%,transparent) 36%,transparent 56%)}
+.rv-veu-base{background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 88%,transparent) 0%,color-mix(in srgb,var(--bg) 45%,transparent) 34%,transparent 56%)}
+.rv-veu-esq{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 85%,transparent) 0%,color-mix(in srgb,var(--bg) 40%,transparent) 42%,transparent 62%)}
+.rv-veu-dir{background:linear-gradient(270deg,color-mix(in srgb,var(--bg) 85%,transparent) 0%,color-mix(in srgb,var(--bg) 40%,transparent) 42%,transparent 62%)}
+.rv-veu-topo{position:absolute;left:0;right:0;top:0;height:230px;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 80%,transparent) 0%,color-mix(in srgb,var(--bg) 45%,transparent) 55%,transparent)}
+.rv-veu-topo.rv-forte{height:270px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 93%,transparent) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 38%,transparent)}
+
+/* palavra gigante atrás da pessoa: ocupa as 6 colunas, pendura numa linha da grade */
+.rv-gig{--glarg:900px;--gmax:330px;position:absolute;left:var(--m);right:var(--m);z-index:2;display:flex;flex-direction:column;pointer-events:none}
+.rv-gig-esq{align-items:flex-start}.rv-gig-dir{align-items:flex-end}.rv-gig-centro{align-items:center}
+.rv-g{display:block;white-space:nowrap;line-height:.8;font:italic 400 200px "Instrument Serif";letter-spacing:-.025em;color:var(--acento);
+  text-box:trim-both cap alphabetic}
+.rv-gig:has(.rv-sel){--glarg:850px}
+
+/* ===== 3. blocos de texto na grade ===== */
+/* o motor põe left/width/top/height pela grade; o texto é SEMPRE alinhado à esquerda */
+.rv-z{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.rv-z-topo{justify-content:flex-start}
+.rv-z-base{justify-content:flex-end}
+/* a caixa do texto começa no topo da maiúscula e termina na linha de base: pendura e senta exatamente na grade */
+.rv-num,.rv-tit,.rv-apoio,.rv-escolha .rv-op span{text-box:trim-both cap alphabetic}
+
+.rv-num{font:italic 400 var(--t-tit)/var(--lh-tit) "Instrument Serif";letter-spacing:-.02em;color:var(--num);margin-bottom:var(--gap-num)}
+.rv-tit{font-family:var(--disp);font-weight:900;font-size:var(--t-tit);line-height:var(--lh-tit);letter-spacing:-.045em;word-spacing:.12em;
+  color:var(--tinta);text-wrap:balance;max-width:100%;align-self:stretch}
+.rv-tit-capa{font-size:var(--t-capa);line-height:var(--lh-capa)}
+/* destaque em serifada itálica: 1,14× só para igualar a altura de x da grotesca (compensação ótica, não é outro tamanho) */
+.rv-tit em{font:italic 400 1.14em/0 "Instrument Serif";letter-spacing:-.02em;word-spacing:0;color:var(--acento)}
+.rv-linhas .rv-l{display:block;white-space:nowrap}
+.rv-apoio{font:400 var(--t-apoio)/var(--lh-apoio) "Haas","Figtree",sans-serif;letter-spacing:.004em;color:var(--tinta2);
+  margin-top:var(--gap-apoio);max-width:594px;text-wrap:balance}
+.rv-apoio .forte{font-weight:700;color:var(--tinta)}
+.rv-z-so-apoio .rv-apoio{margin-top:0}
+.rv-apoio-tarja{line-height:1.62}
+.rv-tarja{background:var(--bg);color:var(--tinta);padding:.08em .34em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rv-claro .rv-tarja{background:var(--paper)}
+
+/* título em degraus: cada linha desce uma coluna da grade; o apoio entra na coluna do último degrau */
+.rv-degraus .rv-dg{display:block;white-space:nowrap;margin-left:calc(var(--k) * var(--degrau, 153px))}
+.rv-galeria .rv-degraus{word-spacing:0}
+.rv-z-degraus .rv-apoio{margin-left:calc(var(--dgn) * var(--degrau, 153px));max-width:calc(100% - var(--dgn) * var(--degrau, 153px))}
+
+/* ===== 4. moldura fixa: @ na coluna 1 e contador fechando a coluna 6, na mesma altura em todo slide ===== */
+.rv-quadro{position:absolute;z-index:6;top:54px;left:var(--m);right:var(--m);display:flex;justify-content:space-between;
+  font:500 var(--t-meta)/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta);opacity:.66;pointer-events:none;
+  text-box:trim-both cap alphabetic}
+.rv-quadro span{text-box:trim-both cap alphabetic}
+.rv-arrasta{position:absolute;z-index:6;right:var(--m);bottom:54px;display:flex;align-items:center;gap:16px;
+  font:500 var(--t-meta)/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta);opacity:.8}
+.rv-arrasta .sc-seta{width:58px;height:12px;display:block}
+.rv-arrasta-esq{right:auto;left:var(--m)}
+
+/* grão de filme: por cima da foto e da gigante, por baixo do texto */
+.rv-grao::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.rv-claro.rv-grao::after{opacity:.22;mix-blend-mode:multiply}
+
+/* ação do último slide */
+.rv-acao{position:absolute;z-index:5;font:600 28px "Haas","Figtree",sans-serif;letter-spacing:.01em}
+.rv-acao span{display:inline-block;padding:16px 30px;border-radius:99px;background:var(--tinta);color:var(--bg)}
+.rv-claro .rv-acao span{color:var(--paper)}
+.rv-acao-base-esq{left:var(--m);bottom:var(--mb)}.rv-acao-base-dir{right:var(--m);bottom:var(--mb)}
+
+/* ===== 5. tipografia conceitual (campo "arte") ===== */
+/* fontes demais: cada letra numa fonte */
+.rv-fx{display:inline-block;font-style:normal;letter-spacing:0;line-height:1}
+.rv-fx-0{font-family:"Copyduck","Anton";text-transform:uppercase;transform:rotate(-6deg)}
+.rv-fx-1{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-size:1.08em;color:var(--tinta)}
+.rv-fx-2{font-family:"Brick","Permanent Marker";transform:rotate(5deg) translateY(.04em)}
+.rv-fx-3{font-family:"Haas";font-weight:100;font-size:1.1em;color:var(--tinta)}
+.rv-fx-4{font-family:"Playfair Display";font-weight:900;font-style:italic;font-size:1.04em}
+.rv-fx-5{font-family:"Moonrock","Anton";text-transform:uppercase;font-size:.8em;color:var(--tinta);transform:rotate(-4deg)}
+.rv-fx-6{font-family:"Permanent Marker";transform:rotate(8deg)}
+.rv-em-fontes{font:inherit !important;letter-spacing:-.01em !important;color:var(--acento)}
+/* cores sem critério */
+.rv-em-cores{font:inherit !important;letter-spacing:-.03em !important}
+/* caindo */
+.rv-cai{display:inline-block;transform-origin:50% 0}
+.rv-em-caindo{font:inherit !important;color:var(--acento);letter-spacing:.07em}
+.rv-z:has(.rv-arte-caindo) .rv-apoio{margin-top:126px}
+/* aperto: esmaga e depois respira */
+.rv-esmaga{letter-spacing:-.06em;display:inline-block}
+.rv-em-aperto{font:100 1em var(--disp) !important;letter-spacing:.42em !important;color:var(--acento);text-transform:lowercase}
+.rv-noturno .rv-em-aperto{color:color-mix(in srgb,var(--destaque) 62%,#fff);font-weight:300 !important}
+/* seleção do Figma */
+.rv-sel{position:relative;display:inline-block;outline:3px solid #0D99FF;outline-offset:.02em;padding:0 .07em 0 .03em;margin-left:-.03em}
+.rv-h{position:absolute;width:22px;height:22px;background:#fff;border:3px solid #0D99FF;box-sizing:border-box}
+.rv-h1{left:-14px;top:-14px}.rv-h2{right:-14px;top:-14px}.rv-h3{left:-14px;bottom:-14px}.rv-h4{right:-14px;bottom:-14px}
+.rv-sel-nome{position:absolute;left:-3px;top:-58px;font:600 26px/1 "Haas","Figtree",sans-serif;letter-spacing:0;color:#fff;background:#0D99FF;padding:9px 12px 7px;
+  text-transform:none;font-style:normal;white-space:nowrap}
+/* marca d'água de banco de imagens */
+.rv-marca{position:absolute;inset:-300px;z-index:3;pointer-events:none;transform:rotate(-28deg);display:flex;flex-direction:column;gap:46px;justify-content:center;
+  font:700 34px "Haas","Figtree",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.16);white-space:nowrap}
+.rv-claro .rv-marca{color:rgba(20,15,30,.08)}
+.rv-marca span:nth-child(even){margin-left:-220px}
+.rv-marca-caixa{position:absolute;inset:0;z-index:3;pointer-events:none}
+.rv-marca-caixa .rv-marca{z-index:auto;color:rgba(255,255,255,.66);text-shadow:0 1px 2px rgba(0,0,0,.32);font-size:var(--marca-t,28px);gap:calc(var(--marca-t,28px) * 1.07)}
+/* escolha: uma riscada, uma marcada (as opções têm o tamanho do título) */
+.rv-escolha{display:flex;flex-direction:column;gap:36px;margin-top:54px}
+.rv-op{display:flex;align-items:center;gap:30px;font:900 var(--t-tit)/var(--lh-tit) var(--disp);letter-spacing:-.045em}
+.rv-op i{flex:none;width:.72em;height:.72em;border:6px solid currentColor;border-radius:12px;display:grid;place-items:center;box-sizing:border-box}
+.rv-op-nao{color:var(--tinta2)}
+.rv-op-nao span{position:relative;opacity:.55}
+.rv-op-nao span::after{content:"";position:absolute;left:-.04em;right:-.04em;top:52%;height:.09em;background:var(--acento);transform:rotate(-3deg)}
+.rv-op-sim{color:var(--acento)}
+.rv-op-sim i{background:var(--acento);border-color:var(--acento);color:var(--bg)}
+.rv-op-sim svg{width:.56em;height:.56em}
+.rv-op-sim span{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:-.02em}
+/* campo de comentário (objeto de interface, não conta como tamanho de letra do sistema) */
+.rv-coment{margin-top:54px;display:flex;align-items:center;width:max-content;max-width:100%;gap:14px;padding:20px 30px 20px 20px;border-radius:999px;box-sizing:border-box;
+  background:rgba(255,255,255,.96);color:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.rv-claro .rv-coment{background:#fff;box-shadow:0 24px 50px -22px rgba(20,15,30,.35)}
+.rv-coment-av{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.rv-coment-txt{flex:none;font:900 64px/1 var(--disp);letter-spacing:-.04em;white-space:nowrap;color:var(--destaque-claro)}
+.rv-caret{display:inline-block;width:5px;height:.86em;background:var(--destaque);margin-left:6px;vertical-align:-.06em}
+.rv-coment b{font:700 32px "Haas","Figtree",sans-serif;color:#4e4e58;flex:none;margin-left:10px}
+.rv-z-extra .rv-escolha,.rv-z-extra .rv-coment{margin-top:0}
+
+/* ===== 6. outras peças ===== */
+/* ponte: texto que atravessa a borda e continua no slide seguinte */
+.rv-ponte{position:absolute;white-space:nowrap;line-height:.78;pointer-events:none}
+.rv-ponte-atras{z-index:2}.rv-ponte-frente{z-index:4}
+.rv-ponte-fina{font-family:"Haas","Figtree",sans-serif;font-weight:100;letter-spacing:-.04em}
+.rv-ponte-serifa{font-family:"Instrument Serif";font-style:italic;letter-spacing:-.03em}
+.rv-ponte-bloco{font-family:var(--disp);font-weight:900;letter-spacing:-.05em}
+/* cópia impressa colada (galeria) */
+.rv-impresso{position:absolute;z-index:3;background:#fbfaf7;padding:18px 18px 64px;box-sizing:border-box;
+  box-shadow:0 2px 3px rgba(20,15,30,.18),0 26px 50px -18px rgba(20,15,30,.45)}
+.rv-impresso-img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+/* fichas de cor */
+.rv-amostras{position:absolute;z-index:4;display:flex;gap:14px}
+.rv-amostras i{display:block;width:86px;height:112px;border-radius:4px;box-shadow:0 14px 26px -10px rgba(10,6,20,.45);
+  transform:rotate(calc((var(--k) - 2) * 6deg)) translateY(calc(var(--k) * -6px))}
+.rv-galeria.rv-sem-adesivo .rv-pessoa{filter:drop-shadow(0 26px 30px rgba(25,18,40,.18)) drop-shadow(0 3px 4px rgba(25,18,40,.12))}
+.rv-seta .sc-seta{width:64px;height:13px;display:block}
+
+/* ===== 7. malha de conferência (super.py malha) ===== */
+.rv-malha{position:absolute;inset:0;z-index:50;pointer-events:none}
+.rv-mc{position:absolute;top:0;bottom:0;background:rgba(255,0,120,.09);border-left:1px solid rgba(255,0,120,.55);border-right:1px solid rgba(255,0,120,.55)}
+.rv-ml{position:absolute;left:0;right:0;border-top:1px solid rgba(0,200,255,.7);border-bottom:1px dashed rgba(0,200,255,.45)}
+.rv-mb{position:absolute;left:0;right:0;border-top:2px solid rgba(0,200,255,.95)}
+/* comentário numa zona própria da grade (CTA): compacto para caber em 3 colunas (441 px) */
+.rv-z-extra .rv-coment{gap:10px;padding:16px 24px 16px 14px}
+.rv-z-extra .rv-coment-av{width:52px;height:52px}
+.rv-z-extra .rv-coment-txt{font-size:54px}
+.rv-z-extra .rv-coment b{font-size:26px;margin-left:8px}
+/* fundo estendido atrás da foto encolhida (pessoa.escala < 1) */
+.rv-fundo-ext{position:absolute;inset:-160px;z-index:0;filter:blur(90px) saturate(.9);transform:scale(1.1)}
+.rv-fundo-ext > *{width:100%;height:100%;object-fit:cover}
+/* pílula em 3 colunas: tudo cabe (avatar 44, palavra 50, "Publicar" 30 legível no feed) */
+.rv-z-extra .rv-coment{gap:10px;padding:14px 20px 14px 12px}
+.rv-z-extra .rv-coment-av{width:44px;height:44px}
+.rv-z-extra .rv-coment-txt{font-size:50px}
+.rv-z-extra .rv-coment b{font-size:30px;margin-left:0}
+
+/* CTA: a palavra-chave aparece escrita no apoio, no peso do título e na cor do destaque (a banca G1 reprovou o CTA em que ela só existia dentro do selo) */
+.rv-z:has(.rv-arte-comentario) .rv-apoio .forte,.rv-z-so-apoio:has(~ .rv-z .rv-coment) .rv-apoio .forte{font-weight:900;color:var(--acento);letter-spacing:-.01em}
+.rv:not(.rv-claro) .rv-z:has(.rv-arte-comentario) .rv-apoio .forte{color:color-mix(in srgb,var(--acento) 72%,#fff)}  /* no escuro o destaque clareia para o apoio passar de 4,5 */
+/* contorno fino em qualquer look (campo "contorno"): esconde o serrilhado do recorte sobre papel claro; mesmo octógono do adesivo da galeria */
+.rv-com-contorno:not(.rv-galeria) .rv-pessoa{--r:calc(var(--contorno, 4px) / var(--pesc, 1));--a:calc(var(--r) * .414);--d:calc(var(--r) * .293);
+  filter:drop-shadow(var(--a) 0 0 #fff) drop-shadow(calc(var(--a) * -1) 0 0 #fff) drop-shadow(0 var(--a) 0 #fff) drop-shadow(0 calc(var(--a) * -1) 0 #fff)
+  drop-shadow(var(--d) var(--d) 0 #fff) drop-shadow(calc(var(--d) * -1) calc(var(--d) * -1) 0 #fff) drop-shadow(var(--d) calc(var(--d) * -1) 0 #fff) drop-shadow(calc(var(--d) * -1) var(--d) 0 #fff)
+  drop-shadow(0 18px 26px rgba(20,15,30,.14))}
+
+/* ===== 8. páginas só de texto (09/12 · referencias/linha-editorial.md) =====
+   Slide sem foto = página de revista: mesmo sistema (título em L1, mesmos tamanhos), e a metade de baixo, que nos slides
+   com foto é da pessoa, vira um objeto tipográfico (monumento, aspas, sumário). Cada look pode trocar as cores das três páginas. */
+.rv{--serif:"Instrument Serif"}
+.rv-pg{background:var(--bg)}
+.rv-pg-papel{--bg:var(--paper);--tinta:var(--paper-ink);--tinta2:color-mix(in srgb,var(--paper-ink) 80%,transparent);
+  --acento:var(--destaque-claro);--num:var(--destaque-claro);background:var(--bg)}
+.rv-pg-cor{--bg:var(--destaque);--tinta:var(--paper-ink);--tinta2:color-mix(in srgb,var(--paper-ink) 84%,transparent);
+  --acento:var(--paper);--num:var(--paper);background:var(--bg)}
+/* papel: fibra e manchas baixas de papel escaneado + vinheta leve (o grão fino do ::after continua por cima) */
+.rv-pg-papel::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='675'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .44 0 0 0 .55 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 42%,transparent 58%,rgba(70,50,30,.16) 100%);background-size:cover}
+/* escuro: a luz baixa de cinema continua sem foto (um halo quente no alto, vinheta embaixo) */
+.rv-pg-escuro::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(90% 60% at 22% 8%,color-mix(in srgb,var(--acento) 9%,transparent),transparent 70%),
+    radial-gradient(130% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.42) 100%)}
+.rv-pg-cor::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% 40%,transparent 60%,rgba(0,0,0,.16) 100%)}
+
+/* monumento: a palavra/número que ocupa o lugar da pessoa; senta no eixo (x 90), sangra pela base */
+.rv-mon{position:absolute;left:var(--m);top:1350px;z-index:2;pointer-events:none;white-space:nowrap}
+.rv-mon-p{display:block;line-height:1}
+.rv-mon-repete .rv-mon-p{line-height:.86}
+.rv-mon-serifa .rv-mon-p{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.035em}
+.rv-mon-titulo .rv-mon-p,.rv-mon-contorno .rv-mon-p{font-family:var(--disp);font-weight:900;letter-spacing:-.05em}
+.rv-mon-acento .rv-mon-p{color:var(--acento)}
+.rv-mon-tinta .rv-mon-p{color:var(--tinta)}
+.rv-mon-fantasma .rv-mon-p{color:color-mix(in srgb,var(--tinta) 13%,transparent)}
+.rv-mon-contorno .rv-mon-p{color:transparent;-webkit-text-stroke:4px var(--acento)}
+/* verbete: a classe gramatical logo acima da palavra (como no dicionário) */
+.rv-classe{position:absolute;left:var(--m);z-index:4;font:500 var(--t-meta)/1 "JetBrains Mono",monospace;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--tinta);opacity:.78;white-space:nowrap;text-box:trim-both cap alphabetic}
+
+/* citação: o título inteiro em serifada itálica; aspas de fechamento gigantes sangrando no canto de baixo (o lugar da pessoa) */
+.rv-tit-citacao{font-family:var(--serif)!important;font-style:italic;font-weight:400!important;letter-spacing:-.025em!important;word-spacing:0!important}
+.rv-tit-citacao em{font:inherit!important;color:var(--acento)}
+.rv-aspas{position:absolute;right:-70px;bottom:-660px;z-index:2;pointer-events:none;font:italic 400 1500px/1 var(--serif);color:var(--acento)}
+.rv-assina{margin-top:var(--gap-apoio);font:500 var(--t-meta)/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--tinta);opacity:.78;text-box:trim-both cap alphabetic}
+.rv-assina::before{content:"— "}
+
+/* sumário: número mono na coluna 1, palavra na coluna 2, no tamanho do título (uma voz só) */
+.rv-z-indice{gap:27px}
+.rv-ix{display:flex;align-items:flex-end;width:100%}
+.rv-ix-n{flex:none;width:153px;font:500 var(--t-meta)/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--acento);
+  padding-bottom:2px;text-box:trim-both cap alphabetic}
+.rv-ix-t{font:italic 400 calc(var(--t-tit) * 1.06)/var(--lh-tit) var(--serif);letter-spacing:-.02em;color:var(--tinta);white-space:nowrap;
+  text-box:trim-both cap alphabetic}
+.rv-ix-t .forte{color:var(--acento);font-weight:inherit}
+
+/* revisão: risco à mão por cima da palavra errada e a certa escrita à mão (marca de revisor) */
+.rv-risca{position:relative;display:inline-block}
+.rv-risco{position:absolute;left:-.06em;right:-.06em;top:38%;width:calc(100% + .12em);height:.26em;overflow:visible;pointer-events:none}
+.rv-risco path{fill:none;stroke:var(--acento);stroke-width:13px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rv-corr{position:absolute;left:.04em;white-space:nowrap;font:700 .66em/1 "Caveat",cursive;letter-spacing:0;color:var(--acento);
+  transform:rotate(-5deg);transform-origin:0 100%;text-box:trim-both cap alphabetic}
+.rv-corr-cima{bottom:calc(100% + .12em)}
+.rv-corr-baixo{top:calc(100% + .2em)}
+/* ao lado (padrão): a palavra certa entra logo depois da riscada, um pouco acima, como a emenda do revisor na entrelinha */
+.rv-corr-lado{position:relative;display:inline-block;left:auto;margin-left:.16em;font-size:.86em;transform:rotate(-6deg) translateY(-.18em);transform-origin:0 100%}
+
+/* seção na moldura: a série/editoria do perfil, na coluna 4, mesma voz da moldura */
+.rv-quadro{position:absolute}
+.rv-secao{position:absolute;left:459px;top:0}
+
+/* no papel e na cor, o negrito do apoio é a tinta da página (o look escuro pinta de branco) */
+.rv.rv-pg-papel .rv-apoio .forte,.rv.rv-pg-cor .rv-apoio .forte{color:var(--tinta)}
+/* "Arrasta" dentro do bloco (capa com monumento: a base é da palavra) */
+.rv-arrasta.rv-arrasta-bloco{position:static;margin-top:var(--gap-apoio);opacity:.8}
+/* no escuro, o número mono do sumário clareia para passar de 4,5 (é texto pequeno) */
+.rv-pg-escuro .rv-ix-n{color:color-mix(in srgb,var(--acento) 70%,#fff)}
+
+/* verbete e assinatura: mono quase cheio (contraste de texto pequeno); na página de cor, cheio */
+.rv-classe,.rv-assina{opacity:.92}
+.rv-pg-cor .rv-classe,.rv-pg-cor .rv-assina{opacity:1}
+/* CTA sem foto: o campo de comentário grande é a imagem da página (caixa_tam: "grande"), a palavra-chave aparece 2 vezes, não 3 */
+.rv-z-extra .rv-coment.rv-coment-grande{gap:20px;padding:24px 44px 24px 22px}
+.rv-z-extra .rv-coment-grande .rv-coment-av{width:92px;height:92px}
+.rv-z-extra .rv-coment-grande .rv-coment-txt{font-size:104px}
+.rv-z-extra .rv-coment-grande b{font-size:42px;margin-left:6px}

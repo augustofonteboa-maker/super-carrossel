@@ -1,0 +1,32 @@
+/* studio-machine: a identidade do produto Studio Machine (noite #1F0C33, Limão #D4FF3A, PolySans). O Limão acende onde a pessoa age
+   (a palavra-chave, o número, o resultado); o resto fica na noite. Cenas noturnas com a luz verde-limão da tela. Tamanhos: os do sistema. */
+.look-studio-machine .slide{background:#1F0C33}
+.rv-studio-machine{--bg:#1F0C33;--tinta:#F6F2FF;--tinta2:rgba(246,242,255,.86);--acento:#D4FF3A;--num:#D4FF3A;background:#1F0C33}
+.rv-studio-machine .rv-tit{font-family:"PolySans","Haas",sans-serif;font-weight:800;letter-spacing:-.035em}
+.rv-studio-machine .rv-tit em{font:inherit;font-size:1em;letter-spacing:inherit;color:var(--acento)}
+.rv-studio-machine .rv-num{font:800 var(--t-tit)/var(--lh-tit) "PolySans",sans-serif;color:var(--acento);letter-spacing:-.05em}
+.rv-studio-machine .rv-g{font:800 210px "PolySans",sans-serif;line-height:.8;letter-spacing:-.06em;color:var(--acento)}
+.rv-studio-machine .rv-apoio{font-family:"PolySans","Haas",sans-serif;font-weight:400;letter-spacing:-.005em;color:var(--tinta2)}
+.rv-studio-machine .rv-apoio .forte{font-weight:500;color:#FFFFFF}
+.rv-studio-machine .rv-veu{opacity:.7}
+.rv-studio-machine .rv-acao span{background:var(--acento);color:#1F0C33}
+.rv-studio-machine .rv-op-nao{color:#B8AEDB}
+.rv-studio-machine .rv-coment-txt{color:#1F0C33}
+.rv-studio-machine .rv-caret{background:#1F0C33}
+/* páginas só de texto (09/12): a noite do produto, e o bloco Limão para a virada (tinta noite, destaque violeta) */
+.rv-studio-machine{--serif:"PolySans"}
+.rv-studio-machine.rv-pg-escuro{--bg:#1F0C33;background:#1F0C33}
+.rv-studio-machine.rv-pg-cor{--bg:#D4FF3A;--tinta:#1F0C33;--tinta2:rgba(31,12,51,.86);--acento:#5B21D6;--num:#5B21D6;background:#D4FF3A}
+.rv-studio-machine.rv-pg-cor .rv-apoio .forte{color:#1F0C33}
+.rv-studio-machine.rv-pg-papel{--bg:#F1EEF7;--tinta:#1F0C33;--tinta2:rgba(31,12,51,.8);--acento:#5B21D6;--num:#5B21D6;background:#F1EEF7}
+.rv-studio-machine .rv-mon-serifa .rv-mon-p,.rv-studio-machine .rv-ix-t{font-family:"PolySans";font-style:normal;font-weight:800!important;letter-spacing:-.055em!important}
+.rv-studio-machine .rv-aspas{font:800 1180px/1 "PolySans"}
+.rv-studio-machine .rv-mon-titulo .rv-mon-p,.rv-studio-machine .rv-mon-contorno .rv-mon-p{font-family:"PolySans";font-weight:800;letter-spacing:-.055em}
+.rv-studio-machine .rv-ix-n,.rv-studio-machine .rv-classe,.rv-studio-machine .rv-assina{color:var(--acento)}
+/* aspas da citação: na PolySans viram dois blocos; a forma clássica (Playfair itálica preta) lê como aspas no feed */
+.rv-studio-machine .rv-aspas{font:italic 900 1500px/1 "Playfair Display"}
+/* banca visual 09/12: o espaço entre palavras variava (0,12em fora do destaque, 0 dentro). Um valor só, menor, para a PolySans apertada */
+.rv-studio-machine .rv-tit{word-spacing:.06em}
+.rv-studio-machine .rv-tit em{word-spacing:.06em}
+/* citação: a 2ª voz do look é a serifada itálica (Instrument Serif), só na página de citação: o olho da revista */
+.rv-studio-machine .rv-tit-citacao{font-family:"Instrument Serif"!important;font-style:italic;font-weight:400!important;letter-spacing:-.02em!important;word-spacing:0!important}

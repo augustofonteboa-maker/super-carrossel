@@ -1,0 +1,64 @@
+/* super-carrossel · look K13 manchete-bloco · código original */
+.look-manchete-bloco{--m:70px}
+.look-manchete-bloco .slide{background:var(--bg);font-family:"Montserrat",sans-serif}
+.k13-chapa{position:absolute;inset:0;z-index:-3}
+.k13-tema-escuro .k13-chapa,.k13-tema-foto .k13-chapa{background:radial-gradient(ellipse 80% 60% at 50% 40%,var(--panel) 0%,var(--bg) 80%)}
+.k13-tema-claro .k13-chapa{background:var(--paper)}
+.k13-tema-cor .k13-chapa{background:var(--destaque)}
+.k13-foto{z-index:-2}
+.k13-sombra{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 85%,transparent) 36%,transparent 62%),
+  linear-gradient(180deg,color-mix(in srgb,var(--bg) 60%,transparent) 0%,transparent 16%)}
+
+/* cabeçalho: três palavras espalhadas · rodapé: @ e nome */
+.k13-cab,.k13-rod{position:absolute;left:var(--m);right:var(--m);display:flex;justify-content:space-between;font:600 21px "Montserrat";
+  letter-spacing:.08em;text-transform:uppercase;opacity:.85;z-index:6}
+.k13-cab{top:50px}.k13-rod{bottom:46px}
+.k13-cab span:empty{visibility:hidden}
+
+/* quadradinhos soltos */
+.k13-q{position:absolute;width:16px;height:16px;background:var(--destaque);z-index:2}
+
+/* manchete */
+.k13-titulo{font:900 104px/.98 "Montserrat";text-transform:uppercase;letter-spacing:-.03em;text-align:center}
+.k13-t-capa{font-size:112px}
+.k13-titulo .dq{color:var(--destaque)}
+.k13-pre{font:500 46px/1.2 "Montserrat";letter-spacing:-.01em;text-align:center;margin-bottom:14px}
+.k13-apoio{font:500 40px/1.32 "Montserrat";text-align:center;margin-top:30px;opacity:.85}
+.k13-apoio .forte{font-weight:800;opacity:1}
+
+/* zonas */
+.k13-z-meio{left:var(--m);right:var(--m);top:150px;height:1060px;justify-content:center;align-items:center;z-index:3}
+.k13-z-baixo{left:var(--m);right:var(--m);top:560px;height:660px;justify-content:flex-end;align-items:center;z-index:3}
+.k13-z-alto{left:var(--m);right:var(--m);top:140px;height:440px;justify-content:center;align-items:center;z-index:3}
+.k13-z-itens{left:110px;right:110px;top:620px;height:580px;justify-content:center;gap:0;z-index:3}
+
+/* lista numerada com fio */
+.k13-item{display:flex;gap:28px;align-items:baseline;padding:26px 0;border-top:2px solid currentColor}
+.k13-item:last-child{border-bottom:2px solid currentColor}
+.k13-item b{font:900 40px "Montserrat";color:var(--destaque)}
+.k13-item .item-txt{font:700 44px/1.2 "Montserrat"}
+
+/* ficha: cartão branco com texto justificado */
+.k13-ficha{margin-top:40px;background:#fff;color:#151515;font:500 42px/1.38 "Montserrat";text-align:justify;padding:44px 48px;max-width:100%;
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
+.k13-ficha .forte{font-weight:800}
+.k13-ficha-r{display:block;font:800 40px "Montserrat";text-transform:uppercase;margin-bottom:16px;text-align:left}
+
+/* número */
+.k13-numero{font:900 400px/.86 "Montserrat";letter-spacing:-.06em;color:var(--destaque);white-space:nowrap;margin-bottom:20px}
+
+/* botão do cta: caixa branca, como "clique no link da bio" */
+.k13-botao{margin-top:46px;background:var(--ink);color:var(--bg);font:800 44px "Montserrat";padding:20px 48px;text-align:center}
+
+/* cores por tema */
+.k13-tema-escuro,.k13-tema-foto{color:var(--ink)}
+.k13-tema-claro{color:var(--paper-ink)}
+.k13-tema-claro .k13-titulo .dq,.k13-tema-claro .k13-item b,.k13-tema-claro .k13-numero{color:var(--destaque-claro)}
+.k13-tema-claro .k13-q{background:var(--paper-ink)}
+.k13-tema-claro .k13-botao{background:var(--paper-ink);color:var(--paper)}
+.k13-tema-cor{color:var(--bg)}
+.k13-dq-escuro .k13-tema-cor{color:var(--paper)}
+.k13-tema-cor .k13-titulo .dq,.k13-tema-cor .k13-item b,.k13-tema-cor .k13-numero{color:inherit;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}
+.k13-tema-cor .k13-numero{text-decoration:none}
+.k13-tema-cor .k13-q{background:currentColor}
+.k13-tema-cor .k13-botao{background:var(--bg);color:var(--ink)}

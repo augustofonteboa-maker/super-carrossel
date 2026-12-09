@@ -1,0 +1,68 @@
+/* super-carrossel · look K11 tarja-pop · código original */
+.look-tarja-pop{--m:72px}
+.look-tarja-pop .slide{background:var(--bg);color:var(--ink);font-family:"Inter",sans-serif}
+.k11-chapa{position:absolute;inset:0;z-index:-3}
+.k11-escuro{background:var(--bg)}
+.k11-cor{background:var(--destaque)}
+.k11-claro{background:var(--paper)}
+.k11-foto{z-index:-2;filter:saturate(.9) contrast(1.05)}
+.k11-tinta{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 70%,transparent) 0%,transparent 55%),
+  linear-gradient(180deg,color-mix(in srgb,var(--bg) 45%,transparent) 0%,transparent 18%)}
+
+/* cabeçalho e rodapé em mono, fio fino */
+.k11-cab,.k11-rod{position:absolute;left:var(--m);right:var(--m);display:flex;justify-content:space-between;font:600 22px "JetBrains Mono",monospace;
+  letter-spacing:.1em;text-transform:uppercase;z-index:6}
+.k11-cab{top:48px;padding-bottom:12px;border-bottom:1.5px solid currentColor}
+.k11-rod{bottom:44px;padding-top:12px;border-top:1.5px solid currentColor}
+
+/* tarjas: cada linha ganha a faixa de fundo (box-decoration-break) */
+.k11-titulo{font:400 112px/1.13 "Anton",sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.k11-linha{background:var(--paper);color:var(--paper-ink);padding:.02em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k11-linha .dq{background:var(--destaque);color:var(--bg);padding:0 .1em;margin:0 -.1em;font-style:normal}
+.k11-dq-claro .k11-linha .dq{color:var(--paper-ink)}
+.k11-dq-escuro .k11-linha .dq{color:var(--paper)}
+.k11-t-capa{font-size:128px}
+.k11-apoio{margin-top:30px;font:700 40px/1.5 "Inter"}
+.k11-apoio span{background:var(--bg);color:var(--ink);padding:.1em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k11-apoio .forte{color:var(--destaque);font-weight:800}
+
+/* zonas */
+.k11-z-meio{left:var(--m);right:var(--m);top:150px;height:1050px;justify-content:center;overflow:visible}
+.k11-z-baixo{left:var(--m);right:var(--m);top:560px;height:640px;justify-content:flex-end;overflow:visible}
+.k11-z-alto{left:var(--m);right:var(--m);top:140px;height:420px;justify-content:center}
+.k11-z-itens{left:var(--m);right:var(--m);top:600px;height:600px;justify-content:center;gap:30px;overflow:visible}
+
+/* lista: etiquetas soltas, giradas */
+.k11-item{background:var(--paper);color:var(--paper-ink);padding:22px 30px;max-width:88%;box-shadow:0 18px 34px -16px rgba(0,0,0,.55)}
+.k11-item .item-txt{font:700 46px/1.2 "Inter";text-transform:none}
+.k11-t-lista{font-size:96px}
+
+/* nota de papel (caixa) com fita */
+.k11-nota{position:relative;margin-top:44px;background:var(--paper);color:var(--paper-ink);font:500 44px/1.4 "Inter";padding:44px 44px 38px;
+  transform:rotate(-1.2deg);max-width:92%;box-shadow:0 26px 40px -20px rgba(0,0,0,.5)}
+.k11-nota .forte{font-weight:800;background:color-mix(in srgb,var(--destaque) 45%,transparent)}
+
+/* número */
+.k11-numero{font:400 420px/.9 "Anton";color:var(--destaque);letter-spacing:-.01em;white-space:nowrap;text-shadow:10px 10px 0 var(--bg)}
+.k11-t-num{font-size:80px}
+
+/* cta */
+.k11-chamada{align-self:flex-start;margin-top:40px;background:var(--destaque);color:var(--bg);font:400 84px "Anton";text-transform:uppercase;padding:14px 34px;
+  transform:rotate(-2deg);box-shadow:10px 10px 0 var(--paper)}
+.k11-dq-claro .k11-chamada{color:var(--paper-ink)}
+
+/* cores por tema do slide */
+.k11-tema-escuro{color:var(--ink)}
+.k11-tema-claro{color:var(--paper-ink)}
+.k11-tema-claro .k11-linha{background:var(--paper-ink);color:var(--paper)}
+.k11-tema-claro .k11-apoio span{background:var(--paper-ink);color:var(--paper)}
+.k11-tema-claro .k11-numero{color:var(--destaque-claro);text-shadow:10px 10px 0 color-mix(in srgb,var(--paper-ink) 14%,transparent)}
+.k11-tema-claro .k11-item{background:var(--paper-ink);color:var(--paper)}
+.k11-tema-claro .k11-nota{background:#fff}
+.k11-tema-cor{color:var(--bg)}
+.k11-dq-escuro .k11-tema-cor{color:var(--paper)}
+.k11-tema-cor .k11-linha{background:var(--bg);color:var(--ink)}
+.k11-tema-cor .k11-linha .dq{background:var(--paper);color:var(--paper-ink)}
+.k11-tema-cor .k11-numero{color:var(--bg);text-shadow:10px 10px 0 color-mix(in srgb,var(--paper) 70%,transparent)}
+.k11-tema-cor .k11-chamada{background:var(--bg);color:var(--ink);box-shadow:10px 10px 0 var(--paper)}
+.look-tarja-pop .fig-fita{z-index:3}

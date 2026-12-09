@@ -1,0 +1,28 @@
+{
+ "titulo_do_post": "amostra cinema-escuro",
+ "etiquetas": [
+  "Estratégia",
+  "Autoridade",
+  "Criatividade"
+ ],
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "Isso foi o que virou a chave pra mim esse ano...",
+   "destaque": "a chave",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "+3x mais salvamentos",
+   "destaque": "salvamentos",
+   "caixa": "Mudei só uma coisa: cada slide passou a ter **uma ideia só**."
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Quer o modelo que eu uso?",
+   "destaque": "modelo",
+   "chamada": "Comenta CARROSSEL"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+/* super-carrossel · look K12 colagem-pop · código original */
+.look-colagem-pop{--m:76px}
+.look-colagem-pop .slide{background:var(--paper);font-family:"Inter",sans-serif}
+
+/* papel: base + fibra + manchas de dobra (tudo gerado) */
+.k12-papel{position:absolute;inset:0;z-index:-3}
+.k12-papel::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.9;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.008 .02' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .45  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),
+    linear-gradient(97deg,transparent 48%,rgba(0,0,0,.06) 49.5%,transparent 51%),linear-gradient(3deg,transparent 60%,rgba(0,0,0,.05) 61%,transparent 62.5%)}
+.k12-tema-fundo .k12-papel{background:var(--bg)}
+.k12-tema-papel .k12-papel{background:var(--paper)}
+.k12-tema-cor .k12-papel{background:var(--destaque)}
+.k12-tema-fundo .k12-papel::after{mix-blend-mode:screen;opacity:.35}
+
+/* @ repetido no alto e no rodapé */
+.k12-faixa{position:absolute;left:40px;right:40px;display:flex;justify-content:space-between;font:700 22px "Inter";letter-spacing:-.01em;opacity:.75;z-index:6}
+.k12-f-alto{top:40px}.k12-f-baixo{bottom:40px}
+
+/* título: serifa condensada itálica, caixa alta */
+.k12-titulo{font:italic 400 118px/.9 "Instrument Serif",serif;text-transform:uppercase;letter-spacing:-.025em}
+.k12-titulo .dq{font-style:italic;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.08em}
+.k12-t-capa{font-size:138px}
+.k12-t-frase{text-transform:none;font-size:112px;line-height:.96}
+
+/* tarja de texto (caixa colorida), leve giro */
+.k12-tarja{align-self:flex-start;margin-top:30px;background:var(--bg);color:var(--ink);font:700 40px/1.3 "Inter";padding:18px 26px;transform:rotate(-1deg);
+  max-width:94%;box-shadow:0 14px 26px -14px rgba(0,0,0,.5)}
+.k12-tarja .forte{color:var(--destaque);font-weight:900}
+.k12-tarja-clara{background:#fff;color:var(--paper-ink);transform:rotate(1deg)}
+.k12-tarja-clara .forte{color:var(--destaque-claro)}
+.k12-nota{font:600 50px/1.05 "Caveat",cursive;margin-top:20px;align-self:flex-end;transform:rotate(-3deg)}
+
+/* imagem */
+.k12-imagem{position:absolute;left:0;right:0;top:110px;height:640px;z-index:1;display:flex;justify-content:center;align-items:center}
+.k12-img-capa{top:330px;height:900px}
+.k12-polaroide{position:relative;background:#fff;padding:20px 20px 78px;box-shadow:0 34px 60px -26px rgba(0,0,0,.6);width:620px}
+.k12-polaroide img{display:block;width:100%;height:500px;object-fit:cover}
+.k12-img-capa .k12-polaroide{width:720px}
+.k12-img-capa .k12-polaroide img{height:640px}
+.k12-adesivo{width:100%;height:100%;object-fit:contain;object-position:50% 100%;
+  filter:drop-shadow(0 0 0 #fff) drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+
+/* zonas */
+.k12-z-meio{left:var(--m);right:var(--m);top:140px;height:1060px;justify-content:center;z-index:3}
+.k12-z-capa{left:var(--m);right:var(--m);top:110px;height:380px;justify-content:flex-start;align-items:center;text-align:center;z-index:3}
+.k12-z-capa .k12-tarja{align-self:center}
+.k12-z-baixo{left:var(--m);right:var(--m);top:790px;height:430px;justify-content:center;z-index:3}
+.k12-z-alto{left:var(--m);right:var(--m);top:130px;height:420px;justify-content:center;z-index:3}
+.k12-z-itens{left:var(--m);right:var(--m);top:590px;height:620px;justify-content:center;gap:26px;z-index:3}
+
+/* lista: papeizinhos */
+.k12-item{display:flex;gap:22px;align-items:baseline;background:#fff;color:var(--paper-ink);padding:24px 30px;box-shadow:0 14px 24px -14px rgba(0,0,0,.45)}
+.k12-item b{font:italic 400 64px/.8 "Instrument Serif";color:var(--destaque-claro)}
+.k12-item .item-txt{font:600 42px/1.25 "Inter"}
+
+/* número, aspas, cta */
+.k12-numero{font:italic 400 380px/.85 "Instrument Serif";letter-spacing:-.04em;white-space:nowrap}
+.k12-aspas{font:italic 400 300px/.6 "Instrument Serif";height:150px;opacity:.9}
+.k12-chamada{display:inline-block;margin-top:40px;background:var(--bg);color:var(--ink);font:italic 400 84px/1 "Instrument Serif";text-transform:uppercase;padding:18px 36px;transform:rotate(-2deg)}
+
+/* cores por tema */
+.k12-tema-fundo{color:var(--ink)}
+.k12-tema-papel{color:var(--paper-ink)}
+.k12-tema-papel .k12-titulo .dq{color:var(--destaque-claro)}
+.k12-tema-fundo .k12-titulo .dq{color:var(--destaque)}
+.k12-tema-fundo .k12-tarja{background:var(--paper);color:var(--paper-ink)}
+.k12-tema-fundo .k12-tarja .forte{color:var(--destaque-claro)}
+.k12-tema-fundo .k12-chamada{background:var(--destaque);color:var(--bg)}
+.k12-tema-cor{color:var(--bg)}
+.k12-dq-escuro .k12-tema-cor{color:var(--paper)}
+.k12-tema-cor .k12-titulo .dq{color:inherit}
+.look-colagem-pop .k12-estrela{z-index:4;--fig-cor:currentColor;color:inherit}
+.k12-tema-papel .k12-estrela,.k12-tema-fundo .k12-estrela{color:var(--destaque)}
+.look-colagem-pop .fig-fita{z-index:5}
+
+/* capa com imagem: anotação à mão acima da foto */
+.k12-z-capa .k12-nota{align-self:center;margin-top:6px}
+.k12-img-capa{top:420px;height:840px}

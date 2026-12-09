@@ -1,0 +1,26 @@
+/* cinema: nasceu da engenharia reversa da pasta [CARROSSEL IDEIAS] do Augusto (raio-x 08/12: fundo escuro em 77%, foto em 68%,
+   título pesado e condensado ~117 px, razão 3,7×, vermelho profundo de destaque, palavra-monumento em serifa atrás da cabeça).
+   Fotos de cinema em luz baixa e quente, recorte vermelho atrás. Tamanhos e grade: os do sistema (motor/revista.css). */
+.look-cinema .slide{background:#0E0B0A}
+.rv-cinema{--bg:#0E0B0A;--tinta:#F4EADF;--tinta2:rgba(244,234,223,.86);--acento:#E0372B;--num:#E0372B;background:#0E0B0A}
+.rv-cinema .rv-tit{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;letter-spacing:-.005em;word-spacing:0;text-transform:none}
+.rv-cinema .rv-tit em{font:italic 400 1.02em/0 "Playfair Display",serif;letter-spacing:-.025em;color:var(--acento)}
+.rv-cinema .rv-num{font:400 var(--t-tit)/var(--lh-tit) "Anton",sans-serif;color:var(--acento);letter-spacing:0}
+.rv-cinema .rv-g{font:900 220px "Playfair Display",serif;text-transform:uppercase;line-height:.8;letter-spacing:-.035em;color:#F1E2D0;filter:blur(.5px)}
+.rv-cinema .rv-apoio{font-family:"Haas","Figtree",sans-serif;color:var(--tinta2)}
+.rv-cinema .rv-apoio .forte{color:#FFF6EC}
+.rv-cinema .rv-veu{opacity:.75}
+.rv-cinema .rv-acao span{background:var(--acento);color:#140A08}
+.rv-cinema .rv-op-nao{color:#B9AC9F}
+.rv-cinema .rv-coment-txt{color:#B3141B}
+.rv-cinema .rv-caret{background:#B3141B}
+/* páginas só de texto (09/12): papel creme quente, escuro do cinema, bloco vermelho de virada. Serifada = Playfair (a mesma do destaque) */
+.rv-cinema{--serif:"Playfair Display"}
+.rv-cinema.rv-pg-papel{--bg:#EBE3D6;--tinta:#1B1411;--tinta2:rgba(27,20,17,.8);--acento:#B42419;--num:#B42419;background:#EBE3D6}
+.rv-cinema.rv-pg-escuro{--bg:#0E0B0A;background:#0E0B0A}
+.rv-cinema.rv-pg-cor{--bg:#B8261B;--tinta:#F6ECE1;--tinta2:rgba(246,236,225,.9);--acento:#160B09;--num:#160B09;background:#B8261B}
+.rv-cinema.rv-pg-cor .rv-apoio .forte{color:#FFF8F0}
+.rv-cinema .rv-mon-serifa .rv-mon-p{font-weight:400;letter-spacing:-.04em}
+.rv-cinema .rv-mon-titulo .rv-mon-p,.rv-cinema .rv-mon-contorno .rv-mon-p{font-family:"Anton",sans-serif;font-weight:400;letter-spacing:-.01em}
+.rv-cinema .rv-ix-t{font-family:"Playfair Display";font-style:italic}
+.rv-cinema .rv-corr{font-size:.6em}

@@ -1,0 +1,88 @@
+/* super-carrossel · look K9 cinema-escuro · código original */
+.look-cinema-escuro{--m:84px}
+.look-cinema-escuro .slide{background:var(--bg);color:var(--ink);font-family:"Figtree",sans-serif}
+
+/* sala escura: luz de cima, chão preto (sem foto) */
+.k9-sala{position:absolute;inset:0;z-index:-3;
+  background:radial-gradient(ellipse 70% 55% at 50% 38%,color-mix(in srgb,var(--panel2) 85%,var(--destaque) 6%) 0%,var(--bg) 70%),var(--bg)}
+.k9-papel{position:absolute;inset:0;z-index:-3;background:var(--paper)}
+.k9-foto{z-index:-2;filter:saturate(.85) contrast(1.05)}
+.k9-vinheta{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 30%,transparent 62%),
+             linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,transparent) 0%,transparent 22%)}
+.k9-v-lado{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 38%,transparent 72%),
+             linear-gradient(0deg,color-mix(in srgb,var(--bg) 80%,transparent) 0%,transparent 30%)}
+.k9-recorte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+
+/* nome do perfil: pequeno, espaçado, no alto */
+.k9-nome{position:absolute;left:0;right:0;top:64px;text-align:center;font:500 22px "Figtree";letter-spacing:.42em;color:var(--ink2);opacity:.55;z-index:5}
+.k9-cont{position:absolute;right:var(--m);bottom:54px;font:500 22px "Figtree";letter-spacing:.2em;color:var(--dim);z-index:5}
+
+/* palavra fantasma: enorme, vazada, sangrando a borda */
+.k9-fantasma{position:absolute;left:-30px;right:-30px;bottom:-40px;font:300 250px/1 "Figtree";letter-spacing:-.04em;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--destaque) 45%,transparent);z-index:-1;text-align:left}
+.k9-f-alto{top:250px;bottom:auto;color:color-mix(in srgb,var(--destaque) 80%,transparent);-webkit-text-stroke:0;font-weight:400;text-align:center;
+  text-shadow:0 0 40px color-mix(in srgb,var(--destaque) 60%,transparent)}
+
+/* título: fino, palavra-chave em negrito e cor */
+.k9-titulo{font:300 108px/1.02 "Figtree";letter-spacing:-.03em;color:var(--ink)}
+.k9-titulo .dq{font-weight:700;color:var(--destaque)}
+.k9-apoio{font:400 44px/1.3 "Figtree";color:var(--ink2);margin-top:26px}
+.k9-apoio .forte{font-weight:700;color:var(--ink)}
+.k9-centro{align-items:center;text-align:center}
+.k9-esq{align-items:flex-start;text-align:left}
+
+/* pílula "arraste pro lado" */
+.k9-pilula{display:inline-flex;align-items:center;gap:14px;margin-top:40px;background:var(--destaque);color:var(--bg);
+  font:600 30px "Figtree";padding:14px 16px 14px 32px;border-radius:99px;box-shadow:0 0 34px color-mix(in srgb,var(--destaque) 45%,transparent)}
+.k9-pilula i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--destaque);font-size:30px;line-height:1}
+
+/* zonas */
+.k9-z-capa{left:var(--m);right:var(--m);top:640px;height:600px;justify-content:flex-end;z-index:3}
+.k9-z-meio{left:var(--m);right:var(--m);top:220px;height:940px;justify-content:center;z-index:3}
+.k9-esq.k9-z-meio{right:42%}
+.tipo-capa .k9-titulo{font-size:118px}
+
+/* cartão (caixa): vidro com a cor de destaque */
+.k9-cartao{background:color-mix(in srgb,var(--destaque) 22%,var(--bg));border:1.5px solid color-mix(in srgb,var(--destaque) 45%,transparent);
+  border-radius:44px;padding:56px 54px;display:flex;flex-direction:column;align-items:center;max-width:100%;
+  box-shadow:0 40px 80px -30px #000}
+.k9-cartao .k9-titulo{font-size:92px}
+.k9-cartao .k9-apoio{font-size:44px}
+
+/* lista */
+.k9-z-lista-t{left:var(--m);right:var(--m);top:150px;height:330px;justify-content:flex-end;z-index:3}
+.k9-z-itens{left:var(--m);right:var(--m);top:530px;height:680px;justify-content:center;gap:26px;z-index:3}
+.k9-item{display:flex;gap:28px;align-items:center;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);
+  border-radius:28px;padding:38px 40px}
+.k9-item i{flex:0 0 18px;height:18px;border-radius:50%;background:var(--destaque);box-shadow:0 0 18px var(--destaque)}
+.k9-item .item-txt{font:500 48px/1.2 "Figtree";color:var(--ink)}
+.tipo-lista .k9-titulo{font-size:100px}
+
+/* número */
+.k9-numero{font:200 380px/.9 "Figtree";letter-spacing:-.06em;color:var(--destaque);white-space:nowrap;margin-bottom:20px}
+.tipo-numero .k9-titulo{font-size:88px}
+
+/* frase */
+.k9-frase{font-size:118px;line-height:1.04}
+
+/* cta: etiqueta branca "Me siga para mais" */
+.k9-etiqueta{display:inline-block;margin-top:44px;background:var(--ink);color:var(--bg);font:400 52px "Figtree";padding:14px 34px;border-radius:6px;transform:rotate(-1.5deg)}
+.k9-etiqueta .dq{font-weight:700;color:var(--bg)}
+
+/* slide claro (fundo: "claro") */
+.k9-claro{color:var(--paper-ink)}
+.k9-claro .k9-titulo{color:var(--paper-ink)}
+.k9-claro .k9-titulo .dq{color:var(--destaque-claro)}
+.k9-claro .k9-apoio{color:color-mix(in srgb,var(--paper-ink) 75%,transparent)}
+.k9-claro .k9-apoio .forte{color:var(--paper-ink)}
+.k9-claro .k9-nome{color:var(--paper-ink)}
+.k9-claro .k9-item{background:color-mix(in srgb,var(--paper-ink) 6%,transparent);border-color:color-mix(in srgb,var(--paper-ink) 14%,transparent)}
+.k9-claro .k9-item .item-txt{color:var(--paper-ink)}
+
+/* cta sem foto: no meio */
+.tipo-cta .k9-z-capa.k9-sem-foto{top:220px;height:940px;justify-content:center}
+
+/* foto ao lado: a foto anda para a direita e o texto fica no escuro da esquerda */
+.k9-foto-dir{left:30%;width:70%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.k9-esq.k9-z-meio{right:44%}

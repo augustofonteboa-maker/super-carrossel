@@ -1,0 +1,17 @@
+/* K16 galeria: papel claro, a pessoa recortada como peça de exposição, serifada grande e calma.
+   Tamanhos vêm da grade (motor/revista.css); a serifada tem a altura de x menor, então o look sobe o título do sistema inteiro
+   (132/126 e capa 168/162), igual em todos os slides. */
+.look-galeria .slide{background:var(--paper)}
+.rv-galeria{--t-tit:132px;--lh-tit:126px;--t-capa:168px;--lh-capa:162px;background:var(--paper)}
+/* recorte como adesivo: contorno de papel branco (esconde a franja da máscara) + sombra curta de colagem;
+   contorno = octógono regular (4 sombras retas de 0,414r + 4 diagonais de 0,293r somadas): a mesma espessura em toda a volta, r = 6 px na tela (campo "contorno" muda por slide), compensado pela escala */
+.rv-galeria .rv-pessoa{--r:calc(var(--contorno, 6px) / var(--pesc, 1));--a:calc(var(--r) * .414);--d:calc(var(--r) * .293);
+  filter:drop-shadow(var(--a) 0 0 #fff) drop-shadow(calc(var(--a) * -1) 0 0 #fff) drop-shadow(0 var(--a) 0 #fff) drop-shadow(0 calc(var(--a) * -1) 0 #fff)
+  drop-shadow(var(--d) var(--d) 0 #fff) drop-shadow(calc(var(--d) * -1) calc(var(--d) * -1) 0 #fff) drop-shadow(var(--d) calc(var(--d) * -1) 0 #fff) drop-shadow(calc(var(--d) * -1) var(--d) 0 #fff)
+  drop-shadow(0 3px 4px rgba(25,18,40,.16)) drop-shadow(0 26px 30px rgba(25,18,40,.16))}
+.rv-galeria .rv-tit{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.025em}
+.rv-galeria .rv-tit em{font-size:1em}
+.rv-galeria .rv-num{font:900 var(--t-tit)/var(--lh-tit) var(--disp);font-style:normal;color:var(--acento);letter-spacing:-.06em}
+.rv-galeria .rv-g{color:var(--acento)}
+.rv-galeria .rv-esmaga{font-family:var(--disp);font-weight:900;letter-spacing:-.09em}
+.rv-galeria .rv-op{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.02em}

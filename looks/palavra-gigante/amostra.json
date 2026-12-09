@@ -1,0 +1,27 @@
+{
+ "titulo_do_post": "amostra palavra-gigante",
+ "etiquetas": [
+  "Estratégia",
+  "Autoridade",
+  "Criatividade"
+ ],
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "não precisa postar igual a todo mundo.",
+   "destaque": "todo mundo",
+   "rotulo": "Você",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Quando você copia a fórmula, copia também a irrelevância",
+   "destaque": "irrelevância"
+  },
+  {
+   "tipo": "frase",
+   "titulo": "Você não precisa seguir o que todo mundo faz. Precisa fazer o que ninguém está pronto para copiar.",
+   "destaque": "ninguém está pronto para copiar"
+  }
+ ]
+}
