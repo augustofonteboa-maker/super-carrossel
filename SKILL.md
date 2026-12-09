@@ -10,7 +10,7 @@ description: "Super skill de carrossel do Augusto (Instagram 1080×1350 e Linked
 > **Refino (07/12, 2ª rodada):** ele aprovou o salto, mas pediu menos elementos, menos linhas, texto de apoio menor e diagramação que muda de slide para slide. Padrão agora = motor de composição `revista` (K15 noturno · K16 galeria · K17 estudio-cor), seção 5c. Mostre sempre **3 variações** (uma por look) para ele escolher.
 > **Inteligência de design (07/12, 4ª rodada):** ele pediu para a skill virar especialista e se autoavaliar. Agora toda peça segue `referencias/inteligencia-de-design.md` (12 leis compiladas de ~45 sites de tendência, das 291 referências do Pinterest dele e do `design-machine` do cofre) e só sai depois de passar nas **duas bancas** (seção 6b): a técnica (`motor/banca.py`, mede no pixel) e a visual (`referencias/banca-visual.md`, de preferência por um agente separado). São 3 rodadas de corrigir e redesenhar.
 > **Foto, misto ou só texto + linha editorial (09/12):** ele aprovou a foto grande ("é bem nessa pegada") e pediu mais arte: "nem sempre todas as artes do carrossel vão ter imagem de fundo, às vezes alguns carrosséis vão ser somente com texto (…) preciso que tenha mais linha editorial". Agora cada slide é **cena** (foto) ou **página** (só texto, a letra é a imagem), o carrossel é com foto, misto (padrão) ou só texto, e pertence a uma **seção** da linha editorial, com o nome na moldura. Manual: `referencias/linha-editorial.md` (seção 5e).
-> **Mostrar no Claude Design (09/12):** ele pediu: "quando a pessoa for usar a skill, quero que abra o claude design para mostrar as artes dele lá dentro". Depois das bancas, as artes vão para uma tela do Claude Design (uma prancha por slide, uma fileira por variação, a legenda num post-it) e a tela abre no navegador: seção 6c.
+> **Mostrar no Claude Design (09/12):** ele pediu: "quando a pessoa for usar a skill, quero que abra o claude design para mostrar as artes dele lá dentro". Tudo o que a pessoa vê abre numa tela do Claude Design, sem perguntar: o carrossel pronto (uma prancha por slide, uma fileira por variação, a legenda num post-it), o antes e depois das rodadas e a escolha do look. Seção 6c.
 > **Diagramação em grade (08/12, 5ª rodada):** ele reprovou a 4ª rodada ("muito mal diagramado": texto trocando de canto, número pulando, título mudando de tamanho, pessoa sem plano). A regra antiga "o texto muda de canto a cada slide" MORREU. Agora tudo segue `referencias/diagramacao.md` (livros de grid, estudos de percepção e as referências dele medidas com régua): grade fixa de 6 colunas, um eixo à esquerda, o título pendurado na mesma linha, 3 tamanhos travados, número sempre acima do título, pessoa no mesmo plano. A variação é da foto e do esquema (A/B/C/D), nunca do sistema.
 
 Junta três fontes num fluxo só:
@@ -49,7 +49,7 @@ Quando a pessoa manda criativos de referência, uma pasta do computador ou um li
 1. `python3 motor/raio_x.py <link|pasta|urls.txt> <SSD>/super-carrossel/raio-x/<nome> --look <nome>`: baixa (Pinterest público, sem login), mede no Vision do Mac (texto com posição, rosto, olhos, olhar, paleta, peso e corte da letra, margens, eixo, esquema, densidade, gancho e CTA) e cria o look `<nome>` já na grade.
 2. Abra o `raio-x.html` e 6–10 referências em tamanho cheio; preencha `ficha.md` (sistema, tipografia → fonte da skill, cor, luz e direção de arte, dispositivos T01–T36, copy).
 3. Aplique: o look ajustado, a receita de cena (luz, fundo, plano, tratamento lidos) e a receita de copy (mesma fórmula de gancho, densidade e CTA, com o assunto e as provas DA PESSOA). **Leva a técnica, nunca o conteúdo:** texto, logo, nome, rosto e foto de terceiros não entram.
-4. Na entrega, mostre a referência ao lado da peça; a banca visual pergunta "mesma família, sem ser cópia?".
+4. Na entrega, mostre a referência ao lado da peça: na tela do Claude Design, `--fileira "Referências" <imagens>` (seção 6c). A banca visual pergunta "mesma família, sem ser cópia?".
 
 A pasta [CARROSSEL IDEIAS] do Augusto já tem raio-x: `<SSD>/super-carrossel/raio-x/carrossel-ideias/`.
 
@@ -63,7 +63,7 @@ A pasta [CARROSSEL IDEIAS] do Augusto já tem raio-x: `<SSD>/super-carrossel/rai
   AAAA-MM-DD-tema/   um carrossel por pasta (slides.json, aprovacao.json, png/, previa.html, carrossel.pdf)
 ```
 - Fora do cofre, a pasta de trabalho fica onde a pessoa guarda o trabalho dela (no computador do Augusto, o SSD: `/Volumes/SSD EXTERNO/_CLAUDE - ARQUIVOS DE TRABALHO/super-carrossel/<cliente>/`). Final no Drive do cliente/projeto.
-- **Escolher o look olhando**: `python3 $S/motor/super.py amostras <cliente>/carrossel` → `amostras-de-look/escolher-look.html` com os 13 looks nas fotos dele (`open` no Mac). Grave a escolha no `perfil.json`.
+- **Escolher o look olhando**: `python3 $S/motor/super.py amostras <cliente>/carrossel` → uma pasta por look em `amostras-de-look/`, com os looks nas fotos dele. Mostre no Claude Design (seção 6c, `--tela looks`, uma fileira por look) e grave a escolha no `perfil.json`.
 - **Look novo a partir de prints que ele gosta**: estude só o jeito (ver `biblioteca-pinterest.md`), crie `looks/<nome>/` a partir do look mais parecido (`look.js`, `look.css`, `look.md`, `amostra.json`), registre a chave em `NOVOS` no `motor/super.py`, teste e mostre amostras antes de usar.
 
 ## 2 · Brief (no máximo 3 perguntas, numa mensagem)
@@ -240,28 +240,44 @@ python3 $S/motor/banca.py <pasta>     # banca técnica: banca.md, banca/ (proble
 ```
 - **Técnica** (`banca.py`): fotografa cada slide sem texto, só com cada grupo de texto e só com a pessoa, e mede no pixel: contraste real (pior 10%), texto pequeno sobre a pessoa ou sobre fundo agitado, margem de 48 px, texto encostando em texto, tamanho no feed (apoio ≥ 30 px), 1ª linha do título muito maior que a 2ª, escala < 3:1, famílias e palavras demais. E a **grade**: bloco fora das colunas, título que não pendura/senta numa linha, texto não alinhado à esquerda, texto passando da margem de 90; e o **sistema** do carrossel: eixos (máx. 2), zona do título, altura e tamanho do título iguais, número sempre no mesmo lugar, plano da pessoa e linha dos olhos (`motor/rosto.swift`, Vision do Mac). Usa o recorte da cena mesmo quando ele não está na composição. Meta: **0 erro**.
 - **Visual** (`referencias/banca-visual.md`): 10 critérios de diretor de arte, nota por slide, olhando em tamanho cheio e no `celular.jpg`. Melhor feita por um agente separado (sem o seu raciocínio), que grava a crítica num arquivo. Meta: **nenhuma nota < 8, média ≥ 9**.
-- **Ciclo:** desenhar → banca técnica → banca visual → corrigir → de novo. Três rodadas é o padrão; se a banca visual ainda der nota < 8, faça a quarta (no teste do Augusto, o CTA foi refeito na 4ª). Guarde cada rodada (`rodadas/rN/`) para mostrar o antes e depois.
+- **Ciclo:** desenhar → banca técnica → banca visual → corrigir → de novo. Três rodadas é o padrão; se a banca visual ainda der nota < 8, faça a quarta (no teste do Augusto, o CTA foi refeito na 4ª). Guarde cada rodada (`rodadas/rN/`). No fim, mostre o antes e depois no Claude Design (seção 6c, `--tela antes-e-depois`).
 
-## 6c · Mostrar no Claude Design (padrão, depois das bancas)
+## 6c · Mostrar no Claude Design (sempre)
 
-As artes aprovadas pelas bancas vão para uma tela do **Claude Design** (o tipo "Design" do conector de artefatos do claude.ai), e a tela abre no navegador da pessoa. Cada slide é uma prancha de 1080×1350, cada variação é uma fileira com o nome do look em cima, e a legenda fica num post-it no fim da 1ª fileira. A tela é privada de quem usa: dá para comparar as variações lado a lado, comentar em cima de uma prancha e exportar (Share › Export). Os PNG finais continuam na pasta (seção 7).
+**Tudo o que a pessoa vê abre no Claude Design**, a tela de pranchas do claude.ai (tipo "Design" do conector de artefatos). Não pergunte, não mostre antes em página local: ao fim de cada etapa abaixo, monte a tela e rode `open <url>` no computador dela.
+
+| Quando | Tela (`--tela`) | Fileiras |
+|---|---|---|
+| Carrossel pronto, depois das bancas | `carrossel` | as 3 variações (`<v1> <v2> <v3>`), cada uma com o nome do look; com referência (0b), mais `--fileira "Referências" <imagens>` |
+| Fim das rodadas das bancas (antes e depois) | `antes-e-depois` | `--fileira "Rodada 1" rodadas/r1/*-folha.jpg` … e a final como carrossel (`<v1>=Final`) |
+| Escolher o look (1º carrossel do cliente) | `looks` | uma pasta de `amostras-de-look/` por look |
+
+- Cada slide vira uma prancha de 1080×1350. Cada fileira tem o nome em cima, e a legenda fica num post-it no fim da 1ª fileira.
+- A tela é privada de quem usa. Lá a pessoa compara lado a lado, comenta numa prancha e exporta (Share › Export).
+- Os PNG finais continuam na pasta (seção 7).
 
 ```
-R=<pasta temporária da sessão>/design-<nome do carrossel>
-python3 $S/motor/design.py preparar <v1> <v2> <v3> --raiz "$R"   # JPEG de cada slide em $R/subir/ + $R/subir.json (lotes)
+R=<pasta temporária da sessão>/design-<nome>-<tela>
+python3 $S/motor/design.py preparar <fileiras> --tela <tela> --raiz "$R"   # JPEG de cada imagem em $R/subir/ + lotes em $R/subir.json
 ```
-- `$R` precisa ser uma pasta que a sessão pode anexar: a pasta temporária da sessão (a do prompt), ou uma dentro da pasta aberta no Claude Code. Fora delas (SSD, Drive), o `upload_asset` recusa o arquivo.
-1. **A tela:** o `preparar` diz se já existe uma anotada nas pastas (`<pasta>/claude-design.json`). Se existe, use essa e nunca crie outra para o mesmo carrossel. Se não existe:
+`$R` tem de ser uma pasta que a sessão pode anexar: a pasta temporária da sessão (a do prompt), ou uma dentro da pasta aberta no Claude Code. Fora delas (SSD, Drive), o `upload_asset` recusa o arquivo.
+
+1. **A tela.** O `preparar` diz se já existe uma tela anotada para essa `--tela` (fica em `<pasta>/claude-design.json`). Se existe, use essa: nunca crie outra para o mesmo uso. Se não existe:
    - chame `guide` com intent `design`, que dá o slug do tipo Design desta conta;
-   - `create_from_type` com esse slug e o tema do carrossel como título;
-   - `python3 $S/motor/design.py anotar <v1> <v2> <v3> --slug <slug> --url <url>`.
-2. **As imagens:** `upload_asset` na tela com cada lote de `$R/subir.json` (já está no formato de `files`). Grave o resultado de cada upload, como veio, em `$R/blobs.json`: o objeto, ou a lista deles se houver mais de um lote. O `montar` casa cada imagem pelo sha256.
-3. **As pranchas:** `python3 $S/motor/design.py montar <v1> <v2> <v3> --raiz "$R"`, depois `publish_files` com o slug, a versão do último resultado, `mode: "patch"` e os arquivos de `$R/enviar.json`.
-4. **Abrir:** `open <url da tela>`. Diga em uma frase o que está lá (as 3 variações lado a lado, a legenda no post-it) e peça para ela escolher a variação ou apontar o slide a refazer, ali mesmo ou no chat.
+   - `create_from_type` com esse slug e o título (o tema do carrossel; "Escolher o look" na tela de looks);
+   - `python3 $S/motor/design.py anotar <fileiras> --tela <tela> --slug <slug> --url <url>`.
+2. **As imagens.** `upload_asset` na tela com cada lote de `$R/subir.json` (já está no formato de `files`). Grave o resultado de cada upload, como veio, em `$R/blobs.json`: o objeto, ou a lista deles se houver mais de um lote. O `montar` casa cada imagem pelo sha256.
+3. **As pranchas.** `python3 $S/motor/design.py montar <fileiras> --tela <tela> --raiz "$R"`, depois `publish_files` com o slug, a versão do último resultado, `mode: "patch"` e os arquivos de `$R/enviar.json`.
+4. **Abrir.** `open <url da tela>`. Diga em uma frase o que está lá e peça a escolha ali mesmo ou no chat: a variação, o look ou o slide a refazer.
+
 - **Refazer um slide:** desenhe de novo e rode `preparar … --slide N`, suba e grave o resultado em `blobs.json`. Depois rode `montar … --slide N` e mande só essa prancha no `publish_files`, com a versão atual que o `get_artifact` dá. O índice não vai junto, para não desfazer o que a pessoa arrumou na tela.
 - **Comentário na tela:** se a pessoa comentar numa prancha e mandar para o Claude, a mensagem chega nesta sessão. Trate como "refaz o slide N".
-- **Sem o conector:** se as ferramentas `claude-artifacts` não aparecem, ou a pessoa não entrou no claude.ai, mostre pela prévia local (`open <pasta>/previa.html`). Diga em uma linha que, com o conector do claude.ai ligado, as artes abrem no Claude Design.
-- Um carrossel só (sem variações) também vai: uma fileira.
+- **Sem o conector:** se as ferramentas `claude-artifacts` não aparecem, ou a pessoa não entrou no claude.ai, use a vista local:
+  - o carrossel: `open <pasta>/previa.html`;
+  - os looks: `escolher-look.html`;
+  - as rodadas: `folha.jpg`.
+
+  Diga em uma linha que, com o conector do claude.ai ligado, isso abre no Claude Design.
 
 ## 7 · Entregar
 
@@ -316,7 +332,7 @@ Pergunte (ou leia nos insights) alcance, salvamentos, envios, comentários e qua
 
 ## Arquivos
 
-- `motor/super.py` (comandos; looks do cofre + novos, `recorte`, `etiquetas`, `fundo`, `recortar`, `marcar` (edição por região do Nano Banana 3), `grade`) · `referencias/nano-banana-3.md` · `motor/super-base.js` (contraste automático, ícones genéricos, palavra que preenche a largura) · `motor/recortar.swift` · `motor/folha.py` · `motor/design.py` (tela do Claude Design: `preparar`, `anotar`, `montar`).
+- `motor/super.py` (comandos; looks do cofre + novos, `recorte`, `etiquetas`, `fundo`, `recortar`, `marcar` (edição por região do Nano Banana 3), `grade`) · `referencias/nano-banana-3.md` · `motor/super-base.js` (contraste automático, ícones genéricos, palavra que preenche a largura) · `motor/recortar.swift` · `motor/folha.py` · `motor/design.py` (telas do Claude Design: `preparar`, `anotar`, `montar`; fileiras de carrossel ou de imagens soltas).
 - `referencias/linha-editorial.md` (com foto · misto · só texto, as páginas de revista, as seções do perfil) · `referencias/diagramacao.md` (o manual da grade) · `motor/rosto.swift` (rosto e linha dos olhos, para a banca) · pesquisa de diagramação no SSD em `super-carrossel/pesquisa-design/diagramacao/` (livros, estudos, referências medidas).
 - **Engenharia reversa:** `referencias/engenharia-reversa.md` (método, ficha, fonte vista → fonte da skill) · `motor/pinterest.py` (baixa pasta/seção/pin público) · `motor/raio_x.py` (mede e cria o look) · `motor/raio.swift` (texto, rosto e olhar pelo Vision).
 - `motor/banca.py` (banca técnica) · `motor/sangra.py` (foto de fundo sangrando: menor zoom que livra o texto) · `motor/limpa_recorte.py` (borda do recorte sem halo) · `referencias/inteligencia-de-design.md` (a inteligência compilada) · `referencias/banca-visual.md` (rubrica) · pesquisa bruta no SSD em `super-carrossel/pesquisa-design/` (01 web, 02 Pinterest, 03+ bancas visuais).
