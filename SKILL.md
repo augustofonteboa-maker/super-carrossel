@@ -1,6 +1,6 @@
 ---
 name: super-carrossel
-description: "Super skill de carrossel do Augusto (Instagram 1080×1350 e LinkedIn em PDF). Do tema ao PNG pronto: escolhe a estrutura pelo objetivo, escreve 10 capas, o texto slide a slide e a legenda, ESPERA o ok, e dirige uma CENA por slide (foto criada no Gemini com o rosto da pessoa, pensada para aquela ideia) e desenha num dos 17 looks (8 do carrossel-machine do cofre + 9 desta skill; os padrões são os 3 do motor de composição revista: noturno, galeria e estudio-cor, diagramados numa grade fixa de 6 colunas com o texto sempre no mesmo eixo e o refino do design-machine do cofre), com recorte da pessoa para a palavra ficar atrás da cabeça, conferência na grade do perfil e prévia que arrasta. Nem todo slide tem foto: o carrossel é com foto, misto (padrão) ou só de texto, e a página só de texto é de revista (monumento, citação, sumário, verbete, revisão, repetição: a letra é a imagem), com a seção da linha editorial na moldura. Use quando pedirem carrossel, post em slides, 'faz um carrossel sobre…', 'transforma esse reel/vídeo em carrossel', 'refaz o slide 3', 'carrossel no estilo da referência', 'carrossel igual o do Pinterest', 'carrossel só de texto', 'carrossel sem foto', 'mais editorial', 'mais artístico', 'olha essas referências', 'extrai o estilo dessa pasta', 'engenharia reversa desse criativo' (a skill baixa a pasta do Pinterest ou lê as imagens, mede tudo e aplica: seção 0b), post de LinkedIn em documento, 'instala o super-carrossel', ou /super-carrossel. Faz parte do Agency Machine: usa o motor, os looks e as fontes do cofre de quem instalou. Para o carrossel virar vídeo, ao fim use carousel-mp4."
+description: "Super skill de carrossel do Augusto (Instagram 1080×1350 e LinkedIn em PDF). Do tema ao PNG pronto: escolhe a estrutura pelo objetivo, escreve 10 capas, o texto slide a slide e a legenda, ESPERA o ok, e dirige uma CENA por slide (foto criada no Gemini com o rosto da pessoa, pensada para aquela ideia) e desenha num dos 17 looks (8 do carrossel-machine do cofre + 9 desta skill; os padrões são os 3 do motor de composição revista: noturno, galeria e estudio-cor, diagramados numa grade fixa de 6 colunas com o texto sempre no mesmo eixo e o refino do design-machine do cofre), com recorte da pessoa para a palavra ficar atrás da cabeça, conferência na grade do perfil e prévia que arrasta. Nem todo slide tem foto: o carrossel é com foto, misto (padrão) ou só de texto, e a página só de texto é de revista (monumento, citação, sumário, verbete, revisão, repetição: a letra é a imagem), com a seção da linha editorial na moldura. Use quando pedirem carrossel, post em slides, 'faz um carrossel sobre…', 'transforma esse reel/vídeo em carrossel', 'refaz o slide 3', 'carrossel no estilo da referência', 'carrossel igual o do Pinterest', 'carrossel só de texto', 'carrossel sem foto', 'mais editorial', 'mais artístico', 'olha essas referências', 'extrai o estilo dessa pasta', 'engenharia reversa desse criativo' (a skill baixa a pasta do Pinterest ou lê as imagens, mede tudo e aplica: seção 0b), post de LinkedIn em documento, 'instala o super-carrossel', ou /super-carrossel. Faz parte do Agency Machine: usa o motor, os looks e as fontes do cofre de quem instalou. Mostra as artes numa tela do Claude Design (claude.ai), que abre no navegador. Para o carrossel virar vídeo, ao fim use carousel-mp4."
 ---
 
 # super-carrossel
@@ -10,6 +10,7 @@ description: "Super skill de carrossel do Augusto (Instagram 1080×1350 e Linked
 > **Refino (07/12, 2ª rodada):** ele aprovou o salto, mas pediu menos elementos, menos linhas, texto de apoio menor e diagramação que muda de slide para slide. Padrão agora = motor de composição `revista` (K15 noturno · K16 galeria · K17 estudio-cor), seção 5c. Mostre sempre **3 variações** (uma por look) para ele escolher.
 > **Inteligência de design (07/12, 4ª rodada):** ele pediu para a skill virar especialista e se autoavaliar. Agora toda peça segue `referencias/inteligencia-de-design.md` (12 leis compiladas de ~45 sites de tendência, das 291 referências do Pinterest dele e do `design-machine` do cofre) e só sai depois de passar nas **duas bancas** (seção 6b): a técnica (`motor/banca.py`, mede no pixel) e a visual (`referencias/banca-visual.md`, de preferência por um agente separado). São 3 rodadas de corrigir e redesenhar.
 > **Foto, misto ou só texto + linha editorial (09/12):** ele aprovou a foto grande ("é bem nessa pegada") e pediu mais arte: "nem sempre todas as artes do carrossel vão ter imagem de fundo, às vezes alguns carrosséis vão ser somente com texto (…) preciso que tenha mais linha editorial". Agora cada slide é **cena** (foto) ou **página** (só texto, a letra é a imagem), o carrossel é com foto, misto (padrão) ou só texto, e pertence a uma **seção** da linha editorial, com o nome na moldura. Manual: `referencias/linha-editorial.md` (seção 5e).
+> **Mostrar no Claude Design (09/12):** ele pediu: "quando a pessoa for usar a skill, quero que abra o claude design para mostrar as artes dele lá dentro". Depois das bancas, as artes vão para uma tela do Claude Design (uma prancha por slide, uma fileira por variação, a legenda num post-it) e a tela abre no navegador: seção 6c.
 > **Diagramação em grade (08/12, 5ª rodada):** ele reprovou a 4ª rodada ("muito mal diagramado": texto trocando de canto, número pulando, título mudando de tamanho, pessoa sem plano). A regra antiga "o texto muda de canto a cada slide" MORREU. Agora tudo segue `referencias/diagramacao.md` (livros de grid, estudos de percepção e as referências dele medidas com régua): grade fixa de 6 colunas, um eixo à esquerda, o título pendurado na mesma linha, 3 tamanhos travados, número sempre acima do título, pessoa no mesmo plano. A variação é da foto e do esquema (A/B/C/D), nunca do sistema.
 
 Junta três fontes num fluxo só:
@@ -223,7 +224,7 @@ python3 $S/motor/super.py desenhar <pasta> [--look K10] [--pdf]
 python3 $S/motor/folha.py <pasta>          # folha.jpg com todos os slides: CONFIRA você antes de mostrar
 python3 $S/motor/super.py grade <pasta>    # grade.png: a capa como aparece no perfil (3:4) e no celular
 python3 $S/motor/super.py malha <pasta>    # malha.jpg: cada slide com a grade de diagramação por cima (colunas, linhas, base)
-open <pasta>/previa.html
+open <pasta>/previa.html                     # prévia local, para você conferir; para a pessoa, a tela do Claude Design (6c)
 ```
 - O motor para se algum texto não couber e diz o slide, o campo e quanto cortar: encurte, mostre e aprove de novo só aquele slide.
 - Conferência antes de mostrar: palavra gigante legível (a cabeça não tapa o meio dela); texto nunca em cima de rosto, mão ou objeto da cena; nada cortado; palavra-chave legível; rosto não coberto pelo texto (ajuste `foco` ou troque a foto); capa lida na grade; enfeite não cai em cima do texto; contraste ok.
@@ -241,9 +242,30 @@ python3 $S/motor/banca.py <pasta>     # banca técnica: banca.md, banca/ (proble
 - **Visual** (`referencias/banca-visual.md`): 10 critérios de diretor de arte, nota por slide, olhando em tamanho cheio e no `celular.jpg`. Melhor feita por um agente separado (sem o seu raciocínio), que grava a crítica num arquivo. Meta: **nenhuma nota < 8, média ≥ 9**.
 - **Ciclo:** desenhar → banca técnica → banca visual → corrigir → de novo. Três rodadas é o padrão; se a banca visual ainda der nota < 8, faça a quarta (no teste do Augusto, o CTA foi refeito na 4ª). Guarde cada rodada (`rodadas/rN/`) para mostrar o antes e depois.
 
+## 6c · Mostrar no Claude Design (padrão, depois das bancas)
+
+As artes aprovadas pelas bancas vão para uma tela do **Claude Design** (o tipo "Design" do conector de artefatos do claude.ai), e a tela abre no navegador da pessoa. Cada slide é uma prancha de 1080×1350, cada variação é uma fileira com o nome do look em cima, e a legenda fica num post-it no fim da 1ª fileira. A tela é privada de quem usa: dá para comparar as variações lado a lado, comentar em cima de uma prancha e exportar (Share › Export). Os PNG finais continuam na pasta (seção 7).
+
+```
+R=<pasta temporária da sessão>/design-<nome do carrossel>
+python3 $S/motor/design.py preparar <v1> <v2> <v3> --raiz "$R"   # JPEG de cada slide em $R/subir/ + $R/subir.json (lotes)
+```
+- `$R` precisa ser uma pasta que a sessão pode anexar: a pasta temporária da sessão (a do prompt), ou uma dentro da pasta aberta no Claude Code. Fora delas (SSD, Drive), o `upload_asset` recusa o arquivo.
+1. **A tela:** o `preparar` diz se já existe uma anotada nas pastas (`<pasta>/claude-design.json`). Se existe, use essa e nunca crie outra para o mesmo carrossel. Se não existe:
+   - chame `guide` com intent `design`, que dá o slug do tipo Design desta conta;
+   - `create_from_type` com esse slug e o tema do carrossel como título;
+   - `python3 $S/motor/design.py anotar <v1> <v2> <v3> --slug <slug> --url <url>`.
+2. **As imagens:** `upload_asset` na tela com cada lote de `$R/subir.json` (já está no formato de `files`). Grave o resultado de cada upload, como veio, em `$R/blobs.json`: o objeto, ou a lista deles se houver mais de um lote. O `montar` casa cada imagem pelo sha256.
+3. **As pranchas:** `python3 $S/motor/design.py montar <v1> <v2> <v3> --raiz "$R"`, depois `publish_files` com o slug, a versão do último resultado, `mode: "patch"` e os arquivos de `$R/enviar.json`.
+4. **Abrir:** `open <url da tela>`. Diga em uma frase o que está lá (as 3 variações lado a lado, a legenda no post-it) e peça para ela escolher a variação ou apontar o slide a refazer, ali mesmo ou no chat.
+- **Refazer um slide:** desenhe de novo e rode `preparar … --slide N`, suba e grave o resultado em `blobs.json`. Depois rode `montar … --slide N` e mande só essa prancha no `publish_files`, com a versão atual que o `get_artifact` dá. O índice não vai junto, para não desfazer o que a pessoa arrumou na tela.
+- **Comentário na tela:** se a pessoa comentar numa prancha e mandar para o Claude, a mensagem chega nesta sessão. Trate como "refaz o slide N".
+- **Sem o conector:** se as ferramentas `claude-artifacts` não aparecem, ou a pessoa não entrou no claude.ai, mostre pela prévia local (`open <pasta>/previa.html`). Diga em uma linha que, com o conector do claude.ai ligado, as artes abrem no Claude Design.
+- Um carrossel só (sem variações) também vai: uma fileira.
+
 ## 7 · Entregar
 
-PNG (`png/slide-NN.png`) + PDF se for LinkedIn + legenda pronta para colar (curta, palavra-chave de busca no começo, 1 ação, até 5 hashtags; CTA de palavra-chave no modo direto do Talk Machine). Final no Drive do projeto (ou `final/` no cofre). Diga onde ficou.
+PNG (`png/slide-NN.png`) + PDF se for LinkedIn + legenda pronta para colar (curta, palavra-chave de busca no começo, 1 ação, até 5 hashtags; CTA de palavra-chave no modo direto do Talk Machine). Final no Drive do projeto (ou `final/` no cofre). Diga onde ficou e mande o link da tela do Claude Design (6c).
 
 ## 8 · Depois de 3 a 7 dias no ar
 
@@ -294,7 +316,7 @@ Pergunte (ou leia nos insights) alcance, salvamentos, envios, comentários e qua
 
 ## Arquivos
 
-- `motor/super.py` (comandos; looks do cofre + novos, `recorte`, `etiquetas`, `fundo`, `recortar`, `marcar` (edição por região do Nano Banana 3), `grade`) · `referencias/nano-banana-3.md` · `motor/super-base.js` (contraste automático, ícones genéricos, palavra que preenche a largura) · `motor/recortar.swift` · `motor/folha.py`.
+- `motor/super.py` (comandos; looks do cofre + novos, `recorte`, `etiquetas`, `fundo`, `recortar`, `marcar` (edição por região do Nano Banana 3), `grade`) · `referencias/nano-banana-3.md` · `motor/super-base.js` (contraste automático, ícones genéricos, palavra que preenche a largura) · `motor/recortar.swift` · `motor/folha.py` · `motor/design.py` (tela do Claude Design: `preparar`, `anotar`, `montar`).
 - `referencias/linha-editorial.md` (com foto · misto · só texto, as páginas de revista, as seções do perfil) · `referencias/diagramacao.md` (o manual da grade) · `motor/rosto.swift` (rosto e linha dos olhos, para a banca) · pesquisa de diagramação no SSD em `super-carrossel/pesquisa-design/diagramacao/` (livros, estudos, referências medidas).
 - **Engenharia reversa:** `referencias/engenharia-reversa.md` (método, ficha, fonte vista → fonte da skill) · `motor/pinterest.py` (baixa pasta/seção/pin público) · `motor/raio_x.py` (mede e cria o look) · `motor/raio.swift` (texto, rosto e olhar pelo Vision).
 - `motor/banca.py` (banca técnica) · `motor/sangra.py` (foto de fundo sangrando: menor zoom que livra o texto) · `motor/limpa_recorte.py` (borda do recorte sem halo) · `referencias/inteligencia-de-design.md` (a inteligência compilada) · `referencias/banca-visual.md` (rubrica) · pesquisa bruta no SSD em `super-carrossel/pesquisa-design/` (01 web, 02 Pinterest, 03+ bancas visuais).

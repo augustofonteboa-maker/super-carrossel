@@ -7,6 +7,7 @@ Skill do Claude Code que faz carrossel de Instagram (1080×1350) e post de Linke
 - O carrossel é com foto, misto (padrão) ou só de texto. Cada um pertence a uma seção da linha editorial, com o nome na moldura.
 - Desenha numa grade fixa de 6 colunas, em um dos looks da pasta `looks/`.
 - Confere em duas bancas antes de mostrar: a técnica (`motor/banca.py`, mede no pixel) e a visual (`referencias/banca-visual.md`).
+- Mostra as artes no **Claude Design**, numa tela do claude.ai que abre no navegador: uma prancha por slide, as variações lado a lado e a legenda num post-it. Lá dá para comparar, comentar e exportar.
 
 O passo a passo completo está em [SKILL.md](SKILL.md).
 
@@ -28,7 +29,7 @@ Trilha: "Earth", de HoliznaCC0 (domínio público, CC0).
 | Pasta | O quê |
 |---|---|
 | `SKILL.md` | as instruções que o Claude segue |
-| `motor/` | `super.py` (comandos), `revista.js` e `revista.css` (motor de composição), `banca.py` (banca técnica), `sangra.py`, recorte e raio-x |
+| `motor/` | `super.py` (comandos), `revista.js` e `revista.css` (motor de composição), `banca.py` (banca técnica), `design.py` (tela do Claude Design), `sangra.py`, recorte e raio-x |
 | `looks/` | os looks próprios desta skill (`look.css` e ficha de cada um) |
 | `referencias/` | manuais: diagramação, linha editorial, inteligência de design, banca visual, estruturas e ganchos, engenharia reversa |
 
@@ -63,6 +64,7 @@ O computador precisa de:
 - **Google Chrome**, que desenha os slides em modo sem tela.
 - **Python 3.9+** com Pillow. O numpy só é preciso para a limpeza do recorte e para o `sangra.py`.
 - **Opcional:** Neue Haas Display e PolySans, que são fontes pagas. Sem elas, os looks revista usam as fontes do cofre.
+- **Para abrir no Claude Design:** o conector de artefatos do claude.ai ligado no Claude Code e a conta logada no navegador. Sem ele, as artes abrem numa prévia local.
 
 ## Usar
 
