@@ -30,10 +30,10 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 AQUI = Path(__file__).resolve().parent
-COFRE = Path(os.environ.get("CARROSSEL_MACHINE",
-                            "~/Cofres/Agency-Machine/.claude/skills/carrossel-machine")).expanduser()
-sys.path.insert(0, str(COFRE / "motor"))
 sys.path.insert(0, str(AQUI))
+import cofre  # noqa: E402  (o Agency Machine da pessoa)
+COFRE = cofre.motor()
+sys.path.insert(0, str(COFRE / "motor"))
 import super as sp  # noqa: E402  (aplica os remendos do invólucro: PNG pintado, glob sem "._")
 cm = sp.cm
 

@@ -21,16 +21,35 @@ O passo a passo completo está em [SKILL.md](SKILL.md).
 
 ## Instalar
 
-```bash
-git clone https://github.com/augustofonteboa-maker/super-carrossel ~/.claude/skills/super-carrossel
-```
+**Faz parte do Agency Machine.** A skill usa o motor de carrossel (`carrossel-machine`), 8 looks e as fontes do cofre Agency Machine de quem instala (versão 10 ou mais nova). Ela lê o cofre no lugar onde ele está: nada do cofre é copiado para cá, e nada dele é alterado.
 
-Precisa de:
-- **macOS**: o recorte da pessoa e a detecção de rosto usam o Vision (`motor/*.swift`).
-- **Google Chrome**: desenha os slides em modo sem tela.
-- **Python 3** com Pillow e numpy.
-- **O cofre Agency Machine** em `~/Cofres/Agency-Machine`: o `super.py` usa o motor da skill `carrossel-machine` de lá, e 8 dos looks vêm dele. Ele não está neste repositório.
-- **As fontes** dos looks (Anton, Playfair Display, Instrument Serif, Caveat, JetBrains Mono, PolySans, Haas) em `~/Library/Fonts`.
+1. Baixe a skill:
+
+   ```bash
+   git clone https://github.com/augustofonteboa-maker/super-carrossel ~/.claude/skills/super-carrossel
+   ```
+
+2. Confira e ligue ao seu cofre (ou peça ao Claude Code: "instala o super-carrossel"):
+
+   ```bash
+   python3 ~/.claude/skills/super-carrossel/motor/super.py instalar
+   ```
+
+   O `instalar` acha o cofre sozinho e grava o caminho em `.cofre`, nesta pasta. Ele procura, nesta ordem:
+   - a variável `AGENCY_MACHINE`;
+   - a pasta aberta no Claude Code;
+   - `~/Cofres/Agency-Machine` e outros lugares de costume;
+   - uma varredura curta na pasta pessoal.
+
+   Ele confere o motor, os looks, as fontes, o `design-machine`, o Chrome e o recorte do macOS, e termina em `RESULTADO: PRONTO` ou diz o que falta. Se o cofre estiver numa pasta fora do comum: `instalar --cofre "<pasta do cofre>"`.
+
+Sem o Agency Machine, a skill não desenha: o `instalar` explica como instalá-lo primeiro.
+
+O computador precisa de:
+- **macOS**, para o recorte da pessoa e a medida do rosto (Vision, `motor/*.swift`). Em outro sistema, mande o recorte pronto em PNG.
+- **Google Chrome**, que desenha os slides em modo sem tela.
+- **Python 3.9+** com Pillow. O numpy só é preciso para a limpeza do recorte e para o `sangra.py`.
+- **Opcional:** Neue Haas Display e PolySans, que são fontes pagas. Sem elas, os looks revista usam as fontes do cofre.
 
 ## Usar
 

@@ -1,6 +1,6 @@
 ---
 name: super-carrossel
-description: "Super skill de carrossel do Augusto (Instagram 1080×1350 e LinkedIn em PDF). Do tema ao PNG pronto: escolhe a estrutura pelo objetivo, escreve 10 capas, o texto slide a slide e a legenda, ESPERA o ok, e dirige uma CENA por slide (foto criada no Gemini com o rosto da pessoa, pensada para aquela ideia) e desenha num dos 17 looks (8 do carrossel-machine do cofre + 9 desta skill; os padrões são os 3 do motor de composição revista: noturno, galeria e estudio-cor, diagramados numa grade fixa de 6 colunas com o texto sempre no mesmo eixo e o refino do design-machine do cofre), com recorte da pessoa para a palavra ficar atrás da cabeça, conferência na grade do perfil e prévia que arrasta. Nem todo slide tem foto: o carrossel é com foto, misto (padrão) ou só de texto, e a página só de texto é de revista (monumento, citação, sumário, verbete, revisão, repetição: a letra é a imagem), com a seção da linha editorial na moldura. Use quando pedirem carrossel, post em slides, 'faz um carrossel sobre…', 'transforma esse reel/vídeo em carrossel', 'refaz o slide 3', 'carrossel no estilo da referência', 'carrossel igual o do Pinterest', 'carrossel só de texto', 'carrossel sem foto', 'mais editorial', 'mais artístico', 'olha essas referências', 'extrai o estilo dessa pasta', 'engenharia reversa desse criativo' (a skill baixa a pasta do Pinterest ou lê as imagens, mede tudo e aplica: seção 0b), post de LinkedIn em documento, ou /super-carrossel. Para o carrossel virar vídeo, ao fim use carousel-mp4."
+description: "Super skill de carrossel do Augusto (Instagram 1080×1350 e LinkedIn em PDF). Do tema ao PNG pronto: escolhe a estrutura pelo objetivo, escreve 10 capas, o texto slide a slide e a legenda, ESPERA o ok, e dirige uma CENA por slide (foto criada no Gemini com o rosto da pessoa, pensada para aquela ideia) e desenha num dos 17 looks (8 do carrossel-machine do cofre + 9 desta skill; os padrões são os 3 do motor de composição revista: noturno, galeria e estudio-cor, diagramados numa grade fixa de 6 colunas com o texto sempre no mesmo eixo e o refino do design-machine do cofre), com recorte da pessoa para a palavra ficar atrás da cabeça, conferência na grade do perfil e prévia que arrasta. Nem todo slide tem foto: o carrossel é com foto, misto (padrão) ou só de texto, e a página só de texto é de revista (monumento, citação, sumário, verbete, revisão, repetição: a letra é a imagem), com a seção da linha editorial na moldura. Use quando pedirem carrossel, post em slides, 'faz um carrossel sobre…', 'transforma esse reel/vídeo em carrossel', 'refaz o slide 3', 'carrossel no estilo da referência', 'carrossel igual o do Pinterest', 'carrossel só de texto', 'carrossel sem foto', 'mais editorial', 'mais artístico', 'olha essas referências', 'extrai o estilo dessa pasta', 'engenharia reversa desse criativo' (a skill baixa a pasta do Pinterest ou lê as imagens, mede tudo e aplica: seção 0b), post de LinkedIn em documento, 'instala o super-carrossel', ou /super-carrossel. Faz parte do Agency Machine: usa o motor, os looks e as fontes do cofre de quem instalou. Para o carrossel virar vídeo, ao fim use carousel-mp4."
 ---
 
 # super-carrossel
@@ -13,12 +13,22 @@ description: "Super skill de carrossel do Augusto (Instagram 1080×1350 e Linked
 > **Diagramação em grade (08/12, 5ª rodada):** ele reprovou a 4ª rodada ("muito mal diagramado": texto trocando de canto, número pulando, título mudando de tamanho, pessoa sem plano). A regra antiga "o texto muda de canto a cada slide" MORREU. Agora tudo segue `referencias/diagramacao.md` (livros de grid, estudos de percepção e as referências dele medidas com régua): grade fixa de 6 colunas, um eixo à esquerda, o título pendurado na mesma linha, 3 tamanhos travados, número sempre acima do título, pessoa no mesmo plano. A variação é da foto e do esquema (A/B/C/D), nunca do sistema.
 
 Junta três fontes num fluxo só:
-1. **Motor do cofre** (`carrossel-machine` do Agency Machine): texto que mede e nunca sai cortado, aprovação travada, prévia, PDF, quadros do vídeo. É **usado, não copiado**: `motor/super.py` importa o motor de lá (o cofre se atualiza pelo GitHub; nada desta skill fica dentro dele).
+1. **Motor do cofre** (`carrossel-machine` do Agency Machine): texto que mede e nunca sai cortado, aprovação travada, prévia, PDF, quadros do vídeo. É **usado, não copiado**: `motor/super.py` importa o motor do cofre **de quem instalou a skill** (`motor/cofre.py` acha onde ele está; o cofre se atualiza pelo GitHub; nada desta skill fica dentro dele e nada dele é alterado).
 2. **Pesquisa** (GitHub, skills.sh e guias 2025–26): `referencias/regras-de-ouro.md`, `referencias/pesquisa-github.md`.
 3. **Pinterest do Augusto** (25 pins + a rede de relacionados, 291 imagens): `referencias/biblioteca-pinterest.md` → 9 famílias visuais → 5 looks novos.
 
-`$S` = `~/.claude/skills/super-carrossel` · `$M` = `~/Cofres/Agency-Machine/.claude/skills/carrossel-machine` (motor; se mudar de lugar: `CARROSSEL_MACHINE=<pasta>`).
-Tudo roda com o `python3` do sistema e o Chrome do Mac. Responder sempre em PT-BR.
+`$S` = a pasta desta skill (normalmente `~/.claude/skills/super-carrossel`) · `<cofre>` = o cofre Agency Machine da pessoa (`python3 $S/motor/super.py cofre` mostra onde) · `$M` = `<cofre>/.claude/skills/carrossel-machine` (o motor).
+Tudo roda com o `python3` do sistema e o Chrome do computador. Responder sempre em PT-BR.
+
+## Instalar (primeira vez no computador)
+
+Esta skill é atrelada ao **Agency Machine** (versão 10 ou mais nova): sem o cofre, ela não desenha.
+
+1. `python3 $S/motor/super.py instalar`: acha o cofre da pessoa neste computador (variável `AGENCY_MACHINE`, pasta aberta no Claude Code, lugares de costume e uma varredura curta da pasta pessoal), confere o motor, os looks, as fontes do cofre, o `design-machine`, o Chrome e o recorte do macOS, e grava o caminho em `$S/.cofre`. Não escreve nada no cofre.
+2. `RESULTADO: PRONTO` → siga. `✗ Não achei o Agency Machine` → diga em português simples que a skill faz parte do Agency Machine e que primeiro é preciso instalá-lo (skill `instalar-agencia` do cofre). Cofre numa pasta fora do comum: `instalar --cofre "<pasta>"`. Versão antiga: "atualiza a agência".
+3. `⚠` não impede: diga em uma linha o que fica de fora (ex.: sem Neue Haas e PolySans, que são pagas, os looks revista usam as fontes do cofre).
+
+Os comandos do motor (`checar`, `desenhar`, `banca.py`…) também acham o cofre sozinhos; o `instalar` só deixa tudo conferido e explicado.
 
 ## 0 · Antes de começar (leia)
 
@@ -50,7 +60,7 @@ A pasta [CARROSSEL IDEIAS] do Augusto já tem raio-x: `<SSD>/super-carrossel/rai
   fotos/        fotos do próprio cliente (+ recortes *-recorte.png)
   AAAA-MM-DD-tema/   um carrossel por pasta (slides.json, aprovacao.json, png/, previa.html, carrossel.pdf)
 ```
-- Fora do cofre, a pasta de trabalho fica no SSD: `/Volumes/SSD EXTERNO/_CLAUDE - ARQUIVOS DE TRABALHO/super-carrossel/<cliente>/`. Final no Drive do cliente/projeto.
+- Fora do cofre, a pasta de trabalho fica onde a pessoa guarda o trabalho dela (no computador do Augusto, o SSD: `/Volumes/SSD EXTERNO/_CLAUDE - ARQUIVOS DE TRABALHO/super-carrossel/<cliente>/`). Final no Drive do cliente/projeto.
 - **Escolher o look olhando**: `python3 $S/motor/super.py amostras <cliente>/carrossel` → `amostras-de-look/escolher-look.html` com os 13 looks nas fotos dele (`open` no Mac). Grave a escolha no `perfil.json`.
 - **Look novo a partir de prints que ele gosta**: estude só o jeito (ver `biblioteca-pinterest.md`), crie `looks/<nome>/` a partir do look mais parecido (`look.js`, `look.css`, `look.md`, `amostra.json`), registre a chave em `NOVOS` no `motor/super.py`, teste e mostre amostras antes de usar.
 
@@ -116,7 +126,7 @@ Junto com a tabela do texto (passo 4), mostre a **lista de cenas**: uma linha po
 
 ## 5c · Diagramação e refino (crivo do `design-machine` do cofre)
 
-Antes de desenhar, passe cada slide pelo crivo de `~/Cofres/Agency-Machine/.claude/skills/design-machine/reference/` (`quieter`, `distill`, `layout`, `typeset`, `craft-floor`). O que virou regra:
+Antes de desenhar, passe cada slide pelo crivo de `<cofre>/.claude/skills/design-machine/reference/` (`quieter`, `distill`, `layout`, `typeset`, `craft-floor`). O que virou regra:
 - **Por slide, só:** título (com 1 destaque em serifada itálica), apoio de **uma frase** (40 px, máx. ~14 palavras) e a foto. Número só no slide de lista (é informação). Nada de rótulo em cima do título nem fio.
 - **A grade manda (5ª rodada, `referencias/diagramacao.md`):** margens 90/180/108, 6 colunas de 135 (intervalo 18), 6 linhas de 162. Título 120/108, apoio 40/54, moldura 24: tamanhos travados, o motor não encolhe e avisa se não cabe (corte o texto). Texto sempre alinhado à esquerda numa linha de coluna; o bloco (número + título + apoio) pendura na linha 1 (y 180) no miolo inteiro. Número sempre logo acima do título, do tamanho dele.
 - **Onde o texto mora:** campo `bloco` ("1-4 topo", "4-6 topo", "1-6 topo", "1-4 base"…), escolhido por um dos esquemas A/B/C/D da seção 4 do manual. Um eixo (coluna 1); o segundo (coluna 4) só quando a pessoa está à esquerda. Base só na capa, no fecho ou uma vez no miolo. Nunca um lugar novo por slide: 2–3 slides seguidos repetem o esquema.

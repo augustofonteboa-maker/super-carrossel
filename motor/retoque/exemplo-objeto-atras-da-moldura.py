@@ -2,10 +2,12 @@
 import numpy as np
 from PIL import Image, ImageDraw
 import sys
-sys.path.insert(0, "/Users/augustofonte/.claude/skills/super-carrossel/motor")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # motor/ desta skill
 from limpa_recorte import gauss
 
-D = "/Volumes/SSD EXTERNO/_CLAUDE - ARQUIVOS DE TRABALHO/super-carrossel/testes/cliente-augusto/cenas-estudio/"
+# pasta das cenas (no exemplo original: testes/cliente-augusto/cenas-estudio/ no SSD do Augusto)
+D = (sys.argv[1].rstrip("/") + "/") if len(sys.argv) > 1 else "cenas-estudio/"
 foto = np.asarray(Image.open(D + "_bruto/e2-fontes.jpg").convert("RGB")).astype(np.float64) / 255
 H, W, _ = foto.shape
 pol = [(88, 0), (332, 0), (332, 44), (326, 70), (304, 74), (276, 80), (226, 70), (194, 66), (188, 80), (178, 94), (156, 94), (100, 90), (88, 72)]

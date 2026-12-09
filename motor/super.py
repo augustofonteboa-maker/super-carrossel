@@ -9,20 +9,24 @@ Não copia nem altera o motor do cofre: importa o carrossel.py de lá e acrescen
   - o comando "grade <pasta>" (como a capa aparece cortada 3:4 na grade do perfil).
 
 Os comandos são os mesmos do carrossel.py: looks · checar · aprovar · desenhar · previa · amostras.
-Motor do cofre: $CARROSSEL_MACHINE ou ~/Cofres/Agency-Machine/.claude/skills/carrossel-machine
+Mais: instalar [--cofre <pasta>] (primeira vez: acha o Agency Machine da pessoa e confere tudo) · cofre (mostra onde ele está).
+Motor: a skill carrossel-machine do cofre Agency Machine de quem instalou, achado pelo cofre.py.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 SKILL = AQUI.parent
-COFRE = Path(os.environ.get("CARROSSEL_MACHINE",
-                            "~/Cofres/Agency-Machine/.claude/skills/carrossel-machine")).expanduser()
-if not (COFRE / "motor" / "carrossel.py").exists():
-    sys.exit(f"✗ não achei o motor do carrossel-machine em {COFRE} (aponte CARROSSEL_MACHINE=<pasta da skill>)")
+sys.path.insert(0, str(AQUI))
+import cofre  # noqa: E402  (acha o Agency Machine da pessoa; nada do cofre é copiado nem alterado)
+
+if __name__ == "__main__" and sys.argv[1:2] in (["instalar"], ["cofre"]):
+    sys.exit(cofre.main(sys.argv[1:]))
+COFRE = cofre.motor()  # pasta da skill carrossel-machine do cofre
 sys.path.insert(0, str(COFRE / "motor"))
 import carrossel as cm  # noqa: E402
 
@@ -74,8 +78,14 @@ for origem in (COFRE / "looks", SKILL / "looks"):
             if lk.is_symlink() or lk.exists():
                 if lk.is_symlink() and Path(os.readlink(lk)) == d:
                     continue
-                lk.unlink()
-            lk.symlink_to(d)
+                if lk.is_dir() and not lk.is_symlink():
+                    shutil.rmtree(lk)
+                else:
+                    lk.unlink()
+            try:
+                lk.symlink_to(d, target_is_directory=True)
+            except OSError:  # Windows sem permissão de atalho: copia
+                shutil.copytree(d, lk)
 cm.LOOKS_DIR = UNIDOS
 cm.LOOKS.update(NOVOS)
 
